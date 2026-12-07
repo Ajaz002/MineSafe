@@ -19,12 +19,13 @@ export function resolveMediaUrl(url) {
   return url;
 }
 
-export async function detectImageAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45) {
+export async function detectImageAPI(file, zone = 'Site Inspection', conf = 0.35, iou = 0.45, model = 'yolo11s') {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('zone', zone);
   formData.append('conf_threshold', conf.toString());
   formData.append('iou_threshold', iou.toString());
+  formData.append('model', model);
 
   const response = await fetch(`${API_BASE_URL}/api/detect/image`, {
     method: 'POST',
@@ -44,10 +45,13 @@ export async function detectImageAPI(file, zone = 'Sector Alpha', conf = 0.35, i
   return await response.json();
 }
 
-export async function detectFrameAPI(base64Frame, conf = 0.35) {
+export async function detectFrameAPI(base64Frame, conf = 0.35, model = 'yolo11s', annotate = true, iou = 0.45) {
   const formData = new FormData();
   formData.append('frame_data', base64Frame);
   formData.append('conf_threshold', conf.toString());
+  formData.append('iou_threshold', iou.toString());
+  formData.append('model', model);
+  formData.append('annotate', annotate ? 'true' : 'false');
 
   const response = await fetch(`${API_BASE_URL}/api/detect/frame`, {
     method: 'POST',
@@ -65,13 +69,26 @@ export async function detectFrameAPI(base64Frame, conf = 0.35) {
   return await response.json();
 }
 
-export async function detectVideoAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45, frameStride = 5) {
+export async function warmupModelAPI(model = 'yolo11s') {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/warmup?model=${encodeURIComponent(model)}`, {
+      method: 'POST'
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function detectVideoAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45, frameStride = 5, model = 'yolo11s') {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('zone', zone);
   formData.append('conf_threshold', conf.toString());
   formData.append('iou_threshold', iou.toString());
   formData.append('frame_stride', frameStride.toString());
+  formData.append('model', model);
 
   const response = await fetch(`${API_BASE_URL}/api/detect/video`, {
     method: 'POST',
@@ -96,8 +113,13 @@ export async function saveWebcamSessionAPI(sessionData) {
   formData.append('total_frames', (sessionData.total_frames || 0).toString());
   formData.append('total_workers', (sessionData.total_workers || 0).toString());
   formData.append('total_violations', (sessionData.total_violations || 0).toString());
-  formData.append('compliance_rate', (sessionData.compliance_rate || 100).toString());
-  formData.append('is_compliant', (sessionData.is_compliant !== false).toString());
+  if (sessionData.compliance_rate !== null && sessionData.compliance_rate !== undefined) {
+    formData.append('compliance_rate', sessionData.compliance_rate.toString());
+  }
+  if (sessionData.is_compliant !== null && sessionData.is_compliant !== undefined) {
+    formData.append('is_compliant', Boolean(sessionData.is_compliant).toString());
+  }
+  formData.append('model', sessionData.model || 'yolo11s');
   if (sessionData.snapshot_base64) {
     formData.append('snapshot_base64', sessionData.snapshot_base64);
   }
@@ -113,14 +135,30 @@ export async function saveWebcamSessionAPI(sessionData) {
   return await response.json();
 }
 
-export async function fetchAnalyticsAPI() {
+export async function fetchAnalyticsAPI(model = 'all') {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/analytics/summary`);
+    const qs = model && model !== 'all' ? `?model=${encodeURIComponent(model)}` : '';
+    const res = await fetch(`${API_BASE_URL}/api/analytics/summary${qs}`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {
     return null;
   }
+}
+
+export async function fetchReportsSummaryAPI(model = 'all') {
+  try {
+    const qs = model && model !== 'all' ? `?model=${encodeURIComponent(model)}` : '';
+    const res = await fetch(`${API_BASE_URL}/api/reports/summary${qs}`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export function getReportExportCsvUrl(reportType = 'events') {
+  return `${API_BASE_URL}/api/reports/export/csv?report_type=${encodeURIComponent(reportType)}`;
 }
 
 export async function fetchHistoryAPI(limit = 50) {
@@ -136,6 +174,26 @@ export async function fetchHistoryAPI(limit = 50) {
 export async function fetchSystemHealthAPI() {
   try {
     const res = await fetch(`${API_BASE_URL}/api/system/health`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchModelComparisonAPI() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/models/benchmark`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchDatasetInfoAPI() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/dataset`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {

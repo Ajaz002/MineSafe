@@ -14,7 +14,9 @@ import {
   Info,
   ExternalLink,
   Mail,
-  X
+  X,
+  GitCompare,
+  Database
 } from 'lucide-react';
 
 export default function Sidebar({ 
@@ -23,7 +25,8 @@ export default function Sidebar({
   isCollapsed, 
   setIsCollapsed, 
   isMobileOpen, 
-  setIsMobileOpen 
+  setIsMobileOpen,
+  selectedModel = 'yolo11s'
 }) {
   const [showAboutModal, setShowAboutModal] = useState(false);
   const navItems = [
@@ -31,6 +34,8 @@ export default function Sidebar({
     { id: 'image-detect', label: 'AI Image Detection', icon: ScanEye, badge: 'PROD' },
     { id: 'video-detect', label: 'Video Detection', icon: Video, badge: 'AUDIT' },
     { id: 'webcam', label: 'Live Webcam Detection', icon: Camera, badge: 'LIVE' },
+    { id: 'model-comparison', label: 'Model Comparison', icon: GitCompare, badge: '2 MODELS' },
+    { id: 'dataset-info', label: 'Dataset Information', icon: Database },
     { id: 'analytics', label: 'PPE Analytics', icon: BarChart3 },
     { id: 'history', label: 'Detection History', icon: History },
     { id: 'reports', label: 'Compliance Reports', icon: FileText },
@@ -133,10 +138,10 @@ export default function Sidebar({
               </span>
             </div>
             <div className="text-xs font-mono font-semibold text-[#202A27] dark:text-[#F5F7F6] truncate">
-              YOLO11s-Production
+              {selectedModel === 'rtdetr' ? 'RT-DETR-L v2 (Transformer)' : 'YOLO11s-Production'}
             </div>
             <div className="text-[10px] text-[#78827D] mt-0.5 truncate">
-              13 Classes &bull; 85.8% Precision
+              {selectedModel === 'rtdetr' ? '13 Classes • 55.4% Val mAP' : '13 Classes • 76.0% Val mAP'}
             </div>
           </div>
         ) : (
@@ -187,10 +192,10 @@ export default function Sidebar({
             <div className="p-3.5 rounded-xl bg-[#F5F7F6] dark:bg-[#141C19] border border-[#E2E8E5] dark:border-[#24302B] space-y-2 text-xs">
               <div className="font-semibold text-[#202A27] dark:text-[#F5F7F6]">Project Specifications</div>
               <div className="grid grid-cols-2 gap-2 text-[11px] text-[#78827D]">
-                <div>Model: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">YOLO11s-Production</span></div>
+                <div>Models: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">YOLO11s &amp; RT-DETR-L</span></div>
                 <div>Ontology: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">13 Classes</span></div>
-                <div>Framework: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">PyTorch & Ultralytics</span></div>
-                <div>Backend: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">FastAPI & SQLite</span></div>
+                <div>Framework: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">PyTorch &amp; Ultralytics</span></div>
+                <div>Backend: <span className="font-mono text-[#202A27] dark:text-[#F5F7F6]">FastAPI &amp; SQLite</span></div>
               </div>
             </div>
 

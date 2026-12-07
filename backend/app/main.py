@@ -7,12 +7,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
-from .database import engine, Base
+from .database import ensure_schema
 from .config import UPLOAD_DIR, ANNOTATED_DIR
 from .api import detect, cameras, history, analytics, reports, settings, system
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Create / migrate database tables safely
+ensure_schema()
 
 app = FastAPI(
     title="MineSafe Industrial AI Safety API",

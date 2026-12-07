@@ -1,45 +1,33 @@
 import React from 'react';
 import { 
-  ShieldCheck, 
-  Cpu, 
-  Zap, 
   Layers, 
-  Activity, 
-  Eye, 
   FileCheck, 
   ArrowRight, 
-  CheckCircle2, 
-  AlertTriangle,
-  HardHat,
-  Truck,
   Scan,
-  Database,
   Camera,
-  Grid
 } from 'lucide-react';
-import { SITE_METRICS } from '../data/mockData';
 
 export default function LandingPage({ onLaunchWorkspace, onExploreDashboard }) {
   return (
-    <div className="space-y-20 py-8 px-4 sm:px-6 max-w-7xl mx-auto animate-fade-in">
+    <div className="space-y-12 sm:space-y-20 py-6 sm:py-8 px-3 sm:px-6 max-w-7xl mx-auto animate-fade-in">
       
       {/* Hero Section */}
-      <section className="text-center max-w-4xl mx-auto pt-8 pb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#173D35]/10 dark:bg-[#2DD4BF]/10 text-[#173D35] dark:text-[#2DD4BF] text-xs font-semibold mb-6 shadow-soft">
+      <section className="text-center max-w-4xl mx-auto pt-4 sm:pt-8 pb-6 sm:pb-12">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#173D35]/10 dark:bg-[#2DD4BF]/10 text-[#173D35] dark:text-[#2DD4BF] text-[11px] sm:text-xs font-semibold mb-5 sm:mb-6 shadow-soft">
           <span className="w-2 h-2 rounded-full bg-[#173D35] dark:bg-[#2DD4BF] animate-pulse"></span>
-          Industrial Vision AI 4.0 Platform &bull; YOLO11 Powered
+          Dual-Engine AI Safety Platform &bull; YOLO11s &amp; RT-DETR-L
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#202A27] dark:text-[#F5F7F6] mb-6 leading-tight">
-          Intelligent PPE Detection & <br />
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#202A27] dark:text-[#F5F7F6] mb-5 sm:mb-6 leading-tight">
+          Intelligent PPE Detection &amp; <br className="hidden sm:inline" />
           <span className="text-[#173D35] dark:text-[#2DD4BF]">
             Workplace Compliance Monitoring
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-[#78827D] max-w-2xl mx-auto mb-8 leading-relaxed">
+        <p className="text-sm sm:text-lg text-[#78827D] max-w-2xl mx-auto mb-7 sm:mb-8 leading-relaxed px-2">
           MineSafe unifies multi-worker computer vision, direct negative violation tagging, 
-          and heavy equipment proximity alerts on an edge-optimized YOLO architecture trained across 
+          and heavy machinery hazard alerts across two switchable models trained on 
           <strong className="text-[#202A27] dark:text-[#F5F7F6]"> 11,684 harmonized industrial images</strong>.
         </p>
 
@@ -109,13 +97,13 @@ export default function LandingPage({ onLaunchWorkspace, onExploreDashboard }) {
       <section className="bg-white dark:bg-[#19221F] border border-[#E2E8E5] dark:border-[#24302B] rounded-2xl p-8 shadow-card flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <span className="text-xs font-bold text-[#78827D] uppercase tracking-wider font-mono">
-            DEPLOYED MODEL ARCHITECTURE
+            DUAL-ENGINE VISION ARCHITECTURE
           </span>
           <h2 className="text-2xl font-bold text-[#202A27] dark:text-[#F5F7F6] mt-1">
-            YOLO11s Deep Neural Network &bull; 13 Classes
+            YOLO11s &amp; RT-DETR-L &bull; 13 Classes
           </h2>
           <p className="text-xs text-[#78827D] mt-2 max-w-xl">
-            Trained with early stopping on accelerated hardware using SGD optimizer with momentum 0.937, Cosine LR scheduling, Mosaic data augmentation, and PyTorch 2.14.
+            Powered by production YOLO11s (75.98% Val mAP@50, 47.2 FPS GPU / 12.0 FPS CPU) alongside RT-DETR-L v2 transformer inference (55.37% Val mAP@50 with NMS) trained on 11,684 harmonized images.
           </p>
         </div>
 

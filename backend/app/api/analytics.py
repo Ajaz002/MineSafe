@@ -1,93 +1,152 @@
 """
 Safety Compliance Analytics & Aggregation Endpoints
-Calculates real metrics from SQLite database, with clearly tagged demo baseline only when empty.
+Computes real metrics directly from SQLite tables (`detection_events`, `detected_objects`, `incident_logs`).
+Returns an explicit empty/baseline indicator only when zero recorded scans exist.
 """
-from fastapi import APIRouter, Depends
+from typing import Optional
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import func
+
+from ..config import CLASSES
 from ..database import get_db
 from ..models_db import DetectionEvent, DetectedObject, IncidentLog
 
 router = APIRouter(prefix="/api/analytics", tags=["Analytics"])
 
-DEMO_EQUIPMENT_STATS = [
-    {"name": "Head Protection", "item": "Safety Helmet", "compliant_rate": 95.8, "violations": 4, "status": "optimal"},
-    {"name": "Torso Visibility", "item": "Hi-Vis Vest", "compliant_rate": 93.2, "violations": 7, "status": "optimal"},
-    {"name": "Hand Protection", "item": "Safety Gloves", "compliant_rate": 88.5, "violations": 12, "status": "attention"},
-    {"name": "Eye Protection", "item": "Safety Goggles", "compliant_rate": 84.1, "violations": 16, "status": "warning"},
-    {"name": "Footwear Safety", "item": "Steel-Toe Boots", "compliant_rate": 97.4, "violations": 2, "status": "optimal"},
-    {"name": "Respiratory", "item": "Dust Mask", "compliant_rate": 89.0, "violations": 9, "status": "attention"}
+GEAR_MAPPING = [
+    ("Head Protection", "Safety Helmet", "helmet", "no_helmet"),
+    ("Torso Visibility", "Hi-Vis Vest", "vest", "no_vest"),
+    ("Hand Protection", "Safety Gloves", "gloves", "no_gloves"),
+    ("Eye Protection", "Safety Goggles", "goggles", "no_goggle"),
+    ("Footwear Safety", "Steel-Toe Boots", "boots", "no_boots"),
+    ("Respiratory", "Dust Mask", "mask", None),
 ]
 
-DEMO_HOURLY_TREND = [
-    {"time": "06:00", "compliance": 96.0, "violations": 2, "detections": 420},
-    {"time": "07:00", "compliance": 94.0, "violations": 5, "detections": 980},
-    {"time": "08:00", "compliance": 89.0, "violations": 14, "detections": 1450},
-    {"time": "09:00", "compliance": 87.0, "violations": 18, "detections": 1680},
-    {"time": "10:00", "compliance": 91.0, "violations": 11, "detections": 1520},
-    {"time": "11:00", "compliance": 93.0, "violations": 8, "detections": 1490},
-    {"time": "12:00", "compliance": 88.0, "violations": 15, "detections": 1120},
-    {"time": "13:00", "compliance": 92.0, "violations": 9, "detections": 1380},
-    {"time": "14:00", "compliance": 95.0, "violations": 6, "detections": 1410}
+VIOLATION_LABELS = [
+    ("no_helmet", "Missing Helmet"),
+    ("no_vest", "Missing Hi-Vis Vest"),
+    ("no_gloves", "Missing Gloves"),
+    ("no_goggle", "Missing Goggles"),
+    ("no_boots", "Missing Boots"),
 ]
+
+
+def _normalize_model_filter(model: Optional[str]) -> Optional[str]:
+    if not model:
+        return None
+    m = model.strip().lower()
+    if m in ("all", "any", ""):
+        return None
+    if "yolo" in m:
+        return "YOLO11s"
+    if "detr" in m:
+        return "RT-DETR-L"
+    return model
+
 
 @router.get("/summary")
-def get_analytics_summary(db: Session = Depends(get_db)):
-    """Calculates safety statistics directly from the database or returns tagged demo data."""
-    total_events = db.query(DetectionEvent).count()
+def get_analytics_summary(
+    model: Optional[str] = Query(None, description="Filter by model: all, yolo11s, rtdetr"),
+    db: Session = Depends(get_db),
+):
+    """Calculates real safety and detection statistics directly from the SQLite database."""
+    model_filter = _normalize_model_filter(model)
 
-    if total_events == 0:
+    total_db_events = db.query(DetectionEvent).count()
+    if total_db_events == 0:
         return {
             "is_demo": True,
-            "data_source": "DEMO BASELINE [DEMO DATA]",
-            "total_detections": 14820,
-            "total_images": 9420,
-            "total_videos": 3200,
-            "total_webcam": 2200,
-            "total_workers": 42,
-            "total_ppe_items": 11520,
-            "total_violations": 14,
-            "compliance_rate": 91.4,
-            "equipment_stats": DEMO_EQUIPMENT_STATS,
-            "hourly_trend": DEMO_HOURLY_TREND
+            "is_empty": True,
+            "data_source": "NO SCANS LOGGED YET",
+            "model_filter": model_filter or "All Models",
+            "total_detections": 0,
+            "total_images": 0,
+            "total_videos": 0,
+            "total_webcam": 0,
+            "total_workers": 0,
+            "total_ppe_items": 0,
+            "total_violations": 0,
+            "compliance_rate": None,
+            "compliant_scans": 0,
+            "violation_scans": 0,
+            "indeterminate_scans": 0,
+            "machinery_detections": 0,
+            "equipment_stats": [
+                {
+                    "name": category,
+                    "item": item_name,
+                    "compliant_rate": None,
+                    "violations": 0,
+                    "detections": 0,
+                    "evaluated": False,
+                    "status": "no_data",
+                }
+                for category, item_name, _, _ in GEAR_MAPPING
+            ],
+            "scan_trend": [],
+            "violation_distribution": [
+                {"class_name": cname, "name": label, "count": 0}
+                for cname, label in VIOLATION_LABELS
+            ],
+            "class_distribution": [],
+            "model_breakdown": [],
         }
 
-    # Live Database Statistics
-    total_images = db.query(DetectionEvent).filter(DetectionEvent.source_type == "image").count()
-    total_videos = db.query(DetectionEvent).filter(DetectionEvent.source_type == "video").count()
-    total_webcam = db.query(DetectionEvent).filter(DetectionEvent.source_type == "webcam").count()
+    event_query = db.query(DetectionEvent)
+    if model_filter:
+        event_query = event_query.filter(DetectionEvent.model_name == model_filter)
 
-    total_workers_sum = db.query(func.sum(DetectionEvent.total_persons)).scalar() or 0
-    total_violations_sum = db.query(func.sum(DetectionEvent.total_violations)).scalar() or 0
-    
-    events_with_workers = db.query(DetectionEvent).filter(DetectionEvent.total_persons > 0).count()
-    if events_with_workers > 0:
-        total_compliant = db.query(DetectionEvent).filter(DetectionEvent.total_persons > 0, DetectionEvent.is_compliant == True).count()
-        compliance_rate = round((total_compliant / events_with_workers) * 100, 1)
+    matching_events = event_query.order_by(DetectionEvent.timestamp.asc()).all()
+    matching_ids = [e.id for e in matching_events]
+
+    total_images = sum(1 for e in matching_events if e.source_type == "image")
+    total_videos = sum(1 for e in matching_events if e.source_type == "video")
+    total_webcam = sum(1 for e in matching_events if e.source_type == "webcam")
+
+    total_workers_sum = sum(int(e.total_persons or 0) for e in matching_events)
+    total_violations_sum = sum(int(e.total_violations or 0) for e in matching_events)
+
+    worker_events = [e for e in matching_events if (e.total_persons or 0) > 0]
+    compliant_scans = sum(1 for e in worker_events if e.is_compliant is True)
+    violation_scans = sum(1 for e in matching_events if e.is_compliant is False)
+    indeterminate_scans = sum(1 for e in matching_events if (e.total_persons or 0) == 0 and e.is_compliant is None)
+
+    if len(worker_events) > 0:
+        valid_rates = [float(e.compliance_rate) for e in worker_events if e.compliance_rate is not None]
+        if valid_rates:
+            compliance_rate = round(sum(valid_rates) / len(valid_rates), 1)
+        else:
+            compliance_rate = round((compliant_scans / len(worker_events)) * 100, 1)
     else:
         compliance_rate = None
 
-    # Count detected PPE pieces
+    # Query object-level counts scoped to matching event IDs
+    class_counts = {}
+    if matching_ids:
+        rows = (
+            db.query(DetectedObject.class_name, func.count(DetectedObject.id))
+            .filter(DetectedObject.event_id.in_(matching_ids))
+            .group_by(DetectedObject.class_name)
+            .all()
+        )
+        class_counts = {str(cname): int(cnt) for cname, cnt in rows}
+
     ppe_classes = ["helmet", "vest", "gloves", "goggles", "boots", "mask"]
-    total_ppe_items = db.query(DetectedObject).filter(DetectedObject.class_name.in_(ppe_classes)).count()
+    total_ppe_items = sum(class_counts.get(c, 0) for c in ppe_classes)
+    machinery_detections = class_counts.get("forklift", 0)
 
-    # Per-equipment statistics from actual detections
     equipment_stats = []
-    gear_mapping = [
-        ("Head Protection", "Safety Helmet", "helmet", "no_helmet"),
-        ("Torso Visibility", "Hi-Vis Vest", "vest", "no_vest"),
-        ("Hand Protection", "Safety Gloves", "gloves", "no_gloves"),
-        ("Eye Protection", "Safety Goggles", "goggles", "no_goggle"),
-        ("Footwear Safety", "Steel-Toe Boots", "boots", "no_boots"),
-        ("Respiratory", "Dust Mask", "mask", None),
-    ]
-
-    for category, item_name, pos_cls, neg_cls in gear_mapping:
-        pos_count = db.query(DetectedObject).filter(DetectedObject.class_name == pos_cls).count()
-        neg_count = db.query(DetectedObject).filter(DetectedObject.class_name == neg_cls).count() if neg_cls else 0
+    for category, item_name, pos_cls, neg_cls in GEAR_MAPPING:
+        pos_count = class_counts.get(pos_cls, 0)
+        neg_count = class_counts.get(neg_cls, 0) if neg_cls else 0
         total_eval = pos_count + neg_count
-        comp_rate = round((pos_count / total_eval * 100), 1) if total_eval > 0 else 100.0
-        status = "optimal" if comp_rate >= 90 else "attention" if comp_rate >= 80 else "warning"
+        if total_eval > 0:
+            comp_rate = round((pos_count / total_eval) * 100, 1)
+            status = "optimal" if comp_rate >= 90 else "attention" if comp_rate >= 75 else "warning"
+        else:
+            comp_rate = None
+            status = "no_data"
 
         equipment_stats.append({
             "name": category,
@@ -95,20 +154,85 @@ def get_analytics_summary(db: Session = Depends(get_db)):
             "compliant_rate": comp_rate,
             "violations": neg_count,
             "detections": pos_count,
-            "status": status
+            "evaluated": total_eval > 0,
+            "status": status,
         })
+
+    # Real scan-by-scan trend (last 20 matching events, ordered chronologically)
+    scan_trend = [
+        {
+            "event_id": e.id,
+            "label": e.timestamp.strftime("%m/%d %H:%M"),
+            "compliance_rate": e.compliance_rate,
+            "workers": int(e.total_persons or 0),
+            "violations": int(e.total_violations or 0),
+            "model_name": e.model_name or "YOLO11s",
+            "source_type": e.source_type,
+        }
+        for e in matching_events[-20:]
+    ]
+
+    violation_distribution = [
+        {
+            "class_name": cname,
+            "name": label,
+            "count": class_counts.get(cname, 0),
+        }
+        for cname, label in VIOLATION_LABELS
+    ]
+
+    class_distribution = [
+        {
+            "class_id": cid,
+            "class_name": cname,
+            "count": class_counts.get(cname, 0),
+        }
+        for cid, cname in CLASSES.items()
+    ]
+
+    # Model breakdown across ALL database events (helps compare real usage in Dashboard/Analytics)
+    model_rows = (
+        db.query(
+            DetectionEvent.model_name,
+            func.count(DetectionEvent.id),
+            func.avg(DetectionEvent.inference_time_ms),
+            func.sum(DetectionEvent.total_persons),
+            func.sum(DetectionEvent.total_violations),
+        )
+        .group_by(DetectionEvent.model_name)
+        .all()
+    )
+    model_breakdown = [
+        {
+            "model_name": m_name or "YOLO11s",
+            "scans": int(cnt or 0),
+            "avg_inference_ms": round(float(avg_ms or 0.0), 1),
+            "workers_detected": int(workers or 0),
+            "violations_detected": int(viols or 0),
+        }
+        for m_name, cnt, avg_ms, workers, viols in model_rows
+    ]
 
     return {
         "is_demo": False,
-        "data_source": "LIVE PRODUCTION DATABASE",
-        "total_detections": total_events,
+        "is_empty": len(matching_events) == 0,
+        "data_source": "LIVE SQLITE DATABASE",
+        "model_filter": model_filter or "All Models",
+        "total_detections": len(matching_events),
         "total_images": total_images,
         "total_videos": total_videos,
         "total_webcam": total_webcam,
-        "total_workers": int(total_workers_sum),
+        "total_workers": total_workers_sum,
         "total_ppe_items": total_ppe_items,
-        "total_violations": int(total_violations_sum),
+        "total_violations": total_violations_sum,
         "compliance_rate": compliance_rate,
+        "compliant_scans": compliant_scans,
+        "violation_scans": violation_scans,
+        "indeterminate_scans": indeterminate_scans,
+        "machinery_detections": machinery_detections,
         "equipment_stats": equipment_stats,
-        "hourly_trend": DEMO_HOURLY_TREND  # Historical hourly baseline
+        "scan_trend": scan_trend,
+        "violation_distribution": violation_distribution,
+        "class_distribution": class_distribution,
+        "model_breakdown": model_breakdown,
     }
