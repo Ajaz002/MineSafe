@@ -11,7 +11,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 APP_DATA_DIR = Path(__file__).resolve().parent / "data"
 UPLOAD_DIR = BACKEND_DIR / "uploads"
 ANNOTATED_DIR = BACKEND_DIR / "annotated"
-DATABASE_URL = f"sqlite:///{BACKEND_DIR / 'minesafe.db'}"
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip() or f"sqlite:///{BACKEND_DIR / 'minesafe.db'}"
 
 # Deployment / Hardware / Memory Guard Flags
 DEVICE_MODE = os.getenv("MINESAFE_DEVICE", "auto").strip().lower()
@@ -130,7 +130,7 @@ def get_models_catalog():
                 "is_default": cfg["is_default"],
                 "available": False,
                 "reason": "Disabled in low-memory hosting mode (512 MB RAM ceiling)",
-                "checkpoint": "minesafe_rtdetr_best.pt",
+                "checkpoint": "minesafe_rtdetr_v2_best.pt",
                 "size_mb": 63.19,
             })
             continue

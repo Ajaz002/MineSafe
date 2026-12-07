@@ -1,0 +1,60 @@
+# Git & Version Control
+.git/
+.gitignore
+.backup/
+
+# Python Environments & Bytecode
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Frontend & Build Caches (Backend Docker image runs FastAPI only)
+frontend/
+docs/
+node_modules/
+
+# Multi-Gigabyte Training Datasets, Runs & Base Weights
+Datasets/
+processed_dataset/
+runs/
+rtdetr-l.pt
+yolo11n.pt
+yolo11s.pt
+models/*_last.pt
+*.weights
+
+# Local SQLite Database, Runtime Uploads & Generated Outputs
+backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/annotated/*
+!backend/annotated/.gitkeep
+
+# Secrets, IDE & Log Files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+credentials.json
+.vscode/
+.idea/
+*.log
+*.md
+!README.md
+!DEPLOYMENT.md
+RTDETR_Training_Report.json
+evaluate_models.py
+train.py
+train_rtdetr.py
+smoke_test.py

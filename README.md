@@ -173,7 +173,6 @@ python -m venv .venv
 
 pip install --upgrade pip
 pip install -r requirements.txt
-pip install imageio-ffmpeg>=0.5.1
 ```
 
 ### Frontend Dependencies
@@ -199,6 +198,8 @@ cd frontend
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 * Application URL: `http://127.0.0.1:5173/` (Vite automatically proxies `/api/*` and `/static/*` to `http://127.0.0.1:8000`).
+
+> For independent cloud, Docker, environment variable, and database persistence setup, see [`DEPLOYMENT.md`](DEPLOYMENT.md).
 
 ---
 
@@ -274,7 +275,7 @@ After the final code edits, the following checks passed locally (`0` errors):
 
 ## 15. Known Limitations
 
-1. **Free-Tier Cloud Memory Constraint:** Isolated CPU profiling shows FastAPI + PyTorch + `RT-DETR-L` peaks at `1046.32 MB` RSS (and `802.41 MB` for `YOLO11s`). The `512 MB` Render Free tier cannot execute dual-model `RT-DETR-L` inference without hitting Out-of-Memory (`OOM`). See [`DEPLOYMENT_AND_HOSTING_GUIDE.md`](DEPLOYMENT_AND_HOSTING_GUIDE.md) for `>= 2 GB RAM` container deployment guidance.
+1. **Free-Tier Cloud Memory Constraint:** Isolated CPU profiling shows FastAPI + PyTorch + `RT-DETR-L` peaks at `1046.32 MB` RSS (and `802.41 MB` for `YOLO11s`). The `512 MB` Render Free tier cannot execute dual-model `RT-DETR-L` inference without hitting Out-of-Memory (`OOM`). See [`DEPLOYMENT.md`](DEPLOYMENT.md) and [`DEPLOYMENT_AND_HOSTING_GUIDE.md`](DEPLOYMENT_AND_HOSTING_GUIDE.md) for `>= 2 GB RAM` container deployment guidance.
 2. **Holdout Test Split Coverage:** Six violation/machinery classes (`no_helmet`, `no_vest`, `no_gloves`, `no_goggle`, `no_boots`, `forklift`) have `0` ground-truth boxes in the `872`-image holdout test split because two source datasets lacked violation labels in their test folders. All 13 classes are evaluated in the `1,985`-image Validation split.
 3. **Small / Rare Classes in RT-DETR-L v2:** Despite a `+17.45` mAP@50 boost over `v1` (`37.93%` → `55.37%`), rare/tiny classes (`no_goggle` at `13.59%`, `forklift` at `21.74%`) remain constrained by low training sample counts (`265` and `275` training boxes).
 4. **Hardware Integration:** Dashboard audio sirens and turnstile lock statuses are software compliance indicators; physical gate actuation requires external industrial relay integration (e.g., Modbus/MQTT).

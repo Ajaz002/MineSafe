@@ -2,6 +2,7 @@
 MineSafe Backend Application
 FastAPI Server for Real-Time YOLO11 PPE Detection & Safety Compliance
 """
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -23,10 +24,13 @@ app = FastAPI(
     openapi_url="/openapi.json"
 )
 
-# CORS Middleware
+# CORS Middleware (supports wildcard '*' or comma-separated production origins via CORS_ORIGIN)
+_raw_cors = os.getenv("CORS_ORIGIN", "*").strip()
+_cors_origins = ["*"] if not _raw_cors or _raw_cors == "*" else [o.strip() for o in _raw_cors.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
