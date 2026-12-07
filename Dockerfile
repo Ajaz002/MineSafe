@@ -11,6 +11,8 @@ ENV PYTHONUNBUFFERED=1 \
     VECLIB_MAXIMUM_THREADS=1 \
     NUMEXPR_NUM_THREADS=1 \
     TORCH_NUM_THREADS=1 \
+    MINESAFE_DEVICE=auto \
+    MINESAFE_DISABLE_RTDETR=false \
     PORT=8000
 
 WORKDIR /app
@@ -30,9 +32,12 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir -r requirements.txt
 
-# Copy source code and production model weights
+# Copy source code and all three verified production model weights
+COPY main.py /app/main.py
 COPY backend /app/backend
 COPY models/minesafe_yolo11s_best.pt /app/models/minesafe_yolo11s_best.pt
+COPY models/minesafe_rtdetr_v2_best.pt /app/models/minesafe_rtdetr_v2_best.pt
+COPY models/minesafe_rtdetr_best.pt /app/models/minesafe_rtdetr_best.pt
 
 # Ensure writeable directories for uploads, annotated outputs, and SQLite database
 RUN mkdir -p /app/backend/uploads /app/backend/annotated /app/models

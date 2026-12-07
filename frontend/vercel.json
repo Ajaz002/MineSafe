@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "minesafe-v2": false
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",

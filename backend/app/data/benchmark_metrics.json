@@ -1,0 +1,1319 @@
+{
+  "generated_at": "2026-12-07 22:22:00",
+  "evaluation_settings": {
+    "imgsz": 640,
+    "val_batch": 8,
+    "dataset_yaml": "processed_dataset/data.yaml",
+    "yolo11s_weights": "models/minesafe_yolo11s_best.pt",
+    "yolo11s_size_bytes": 19159834,
+    "rtdetr_weights": "models/minesafe_rtdetr_v2_best.pt",
+    "rtdetr_size_bytes": 66264381
+  },
+  "class_verification": {
+    "expected_classes": {
+      "0": "person",
+      "1": "helmet",
+      "2": "no_helmet",
+      "3": "vest",
+      "4": "no_vest",
+      "5": "gloves",
+      "6": "no_gloves",
+      "7": "goggles",
+      "8": "no_goggle",
+      "9": "boots",
+      "10": "no_boots",
+      "11": "mask",
+      "12": "forklift"
+    },
+    "yolo11s_names": {
+      "0": "person",
+      "1": "helmet",
+      "2": "no_helmet",
+      "3": "vest",
+      "4": "no_vest",
+      "5": "gloves",
+      "6": "no_gloves",
+      "7": "goggles",
+      "8": "no_goggle",
+      "9": "boots",
+      "10": "no_boots",
+      "11": "mask",
+      "12": "forklift"
+    },
+    "rtdetr_names": {
+      "0": "person",
+      "1": "helmet",
+      "2": "no_helmet",
+      "3": "vest",
+      "4": "no_vest",
+      "5": "gloves",
+      "6": "no_gloves",
+      "7": "goggles",
+      "8": "no_goggle",
+      "9": "boots",
+      "10": "no_boots",
+      "11": "mask",
+      "12": "forklift"
+    },
+    "yolo_matches_expected": true,
+    "rtdetr_matches_expected": true,
+    "models_match_each_other": true
+  },
+  "validation_split": {
+    "yolo11s": {
+      "overall": {
+        "precision": 0.8132,
+        "recall": 0.70384,
+        "mAP50": 0.7598,
+        "mAP50_95": 0.52686,
+        "speed_ms": {
+          "preprocess": 1.43,
+          "inference": 6.75,
+          "loss": 0.0,
+          "postprocess": 2.38
+        },
+        "save_dir": "runs/benchmark/yolo11s_val",
+        "confusion_matrix_exists": true,
+        "confusion_matrix_normalized_exists": true
+      },
+      "zero_instance_classes": [],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "images": 214,
+          "instances": 543,
+          "evaluated": true,
+          "precision": 0.90597,
+          "recall": 0.7919,
+          "f1": 0.8451,
+          "mAP50": 0.84976,
+          "mAP50_95": 0.69648
+        },
+        "helmet": {
+          "class_id": 1,
+          "images": 584,
+          "instances": 994,
+          "evaluated": true,
+          "precision": 0.73324,
+          "recall": 0.76459,
+          "f1": 0.74858,
+          "mAP50": 0.80611,
+          "mAP50_95": 0.61408
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "images": 207,
+          "instances": 393,
+          "evaluated": true,
+          "precision": 0.74314,
+          "recall": 0.65394,
+          "f1": 0.6957,
+          "mAP50": 0.70494,
+          "mAP50_95": 0.49458
+        },
+        "vest": {
+          "class_id": 3,
+          "images": 812,
+          "instances": 1490,
+          "evaluated": true,
+          "precision": 0.89509,
+          "recall": 0.89332,
+          "f1": 0.89421,
+          "mAP50": 0.93609,
+          "mAP50_95": 0.7486
+        },
+        "no_vest": {
+          "class_id": 4,
+          "images": 224,
+          "instances": 352,
+          "evaluated": true,
+          "precision": 0.62495,
+          "recall": 0.61648,
+          "f1": 0.62069,
+          "mAP50": 0.64107,
+          "mAP50_95": 0.43892
+        },
+        "gloves": {
+          "class_id": 5,
+          "images": 431,
+          "instances": 935,
+          "evaluated": true,
+          "precision": 0.81578,
+          "recall": 0.67594,
+          "f1": 0.7393,
+          "mAP50": 0.75241,
+          "mAP50_95": 0.5834
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "images": 94,
+          "instances": 203,
+          "evaluated": true,
+          "precision": 0.90832,
+          "recall": 0.58565,
+          "f1": 0.71214,
+          "mAP50": 0.66301,
+          "mAP50_95": 0.42505
+        },
+        "goggles": {
+          "class_id": 7,
+          "images": 357,
+          "instances": 437,
+          "evaluated": true,
+          "precision": 0.87526,
+          "recall": 0.89931,
+          "f1": 0.88712,
+          "mAP50": 0.92867,
+          "mAP50_95": 0.52805
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "images": 56,
+          "instances": 82,
+          "evaluated": true,
+          "precision": 0.75984,
+          "recall": 0.35366,
+          "f1": 0.48267,
+          "mAP50": 0.44261,
+          "mAP50_95": 0.1283
+        },
+        "boots": {
+          "class_id": 9,
+          "images": 257,
+          "instances": 669,
+          "evaluated": true,
+          "precision": 0.84126,
+          "recall": 0.66966,
+          "f1": 0.74571,
+          "mAP50": 0.7641,
+          "mAP50_95": 0.54556
+        },
+        "no_boots": {
+          "class_id": 10,
+          "images": 71,
+          "instances": 178,
+          "evaluated": true,
+          "precision": 0.85775,
+          "recall": 0.70787,
+          "f1": 0.77563,
+          "mAP50": 0.77024,
+          "mAP50_95": 0.60631
+        },
+        "mask": {
+          "class_id": 11,
+          "images": 131,
+          "instances": 408,
+          "evaluated": true,
+          "precision": 0.86289,
+          "recall": 0.76471,
+          "f1": 0.81083,
+          "mAP50": 0.82749,
+          "mAP50_95": 0.47326
+        },
+        "forklift": {
+          "class_id": 12,
+          "images": 46,
+          "instances": 73,
+          "evaluated": true,
+          "precision": 0.74807,
+          "recall": 0.77289,
+          "f1": 0.76028,
+          "mAP50": 0.79092,
+          "mAP50_95": 0.56656
+        }
+      }
+    },
+    "rtdetr": {
+      "overall": {
+        "precision": 0.5649,
+        "recall": 0.51037,
+        "mAP50": 0.48201,
+        "mAP50_95": 0.3043
+      },
+      "zero_instance_classes": [],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "evaluated": true,
+          "instances": 543,
+          "precision": 0.26615,
+          "recall": 0.60773,
+          "f1": 0.37018,
+          "mAP50": 0.43379,
+          "mAP50_95": 0.27428
+        },
+        "helmet": {
+          "class_id": 1,
+          "evaluated": true,
+          "instances": 994,
+          "precision": 0.54435,
+          "recall": 0.79205,
+          "f1": 0.64525,
+          "mAP50": 0.7235,
+          "mAP50_95": 0.50068
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "evaluated": true,
+          "instances": 393,
+          "precision": 0.51211,
+          "recall": 0.56743,
+          "f1": 0.53835,
+          "mAP50": 0.49684,
+          "mAP50_95": 0.30483
+        },
+        "vest": {
+          "class_id": 3,
+          "evaluated": true,
+          "instances": 1490,
+          "precision": 0.78896,
+          "recall": 0.82548,
+          "f1": 0.80681,
+          "mAP50": 0.84198,
+          "mAP50_95": 0.60732
+        },
+        "no_vest": {
+          "class_id": 4,
+          "evaluated": true,
+          "instances": 352,
+          "precision": 0.42418,
+          "recall": 0.39489,
+          "f1": 0.40901,
+          "mAP50": 0.39647,
+          "mAP50_95": 0.24101
+        },
+        "gloves": {
+          "class_id": 5,
+          "evaluated": true,
+          "instances": 935,
+          "precision": 0.61774,
+          "recall": 0.52299,
+          "f1": 0.56643,
+          "mAP50": 0.56922,
+          "mAP50_95": 0.42453
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "evaluated": true,
+          "instances": 203,
+          "precision": 0.49559,
+          "recall": 0.45496,
+          "f1": 0.47441,
+          "mAP50": 0.39496,
+          "mAP50_95": 0.2357
+        },
+        "goggles": {
+          "class_id": 7,
+          "evaluated": true,
+          "instances": 437,
+          "precision": 0.71601,
+          "recall": 0.82151,
+          "f1": 0.76514,
+          "mAP50": 0.77381,
+          "mAP50_95": 0.39469
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "evaluated": true,
+          "instances": 82,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mAP50": 0.10336,
+          "mAP50_95": 0.03491
+        },
+        "boots": {
+          "class_id": 9,
+          "evaluated": true,
+          "instances": 669,
+          "precision": 0.55356,
+          "recall": 0.49301,
+          "f1": 0.52153,
+          "mAP50": 0.47758,
+          "mAP50_95": 0.32086
+        },
+        "no_boots": {
+          "class_id": 10,
+          "evaluated": true,
+          "instances": 178,
+          "precision": 0.43359,
+          "recall": 0.58989,
+          "f1": 0.4998,
+          "mAP50": 0.39746,
+          "mAP50_95": 0.29407
+        },
+        "mask": {
+          "class_id": 11,
+          "evaluated": true,
+          "instances": 408,
+          "precision": 0.74585,
+          "recall": 0.49632,
+          "f1": 0.59602,
+          "mAP50": 0.57849,
+          "mAP50_95": 0.2866
+        },
+        "forklift": {
+          "class_id": 12,
+          "evaluated": true,
+          "instances": 73,
+          "precision": 0.24559,
+          "recall": 0.06849,
+          "f1": 0.10711,
+          "mAP50": 0.07869,
+          "mAP50_95": 0.03643
+        }
+      }
+    },
+    "rtdetr_nms": {
+      "overall": {
+        "precision": 0.58375,
+        "recall": 0.59215,
+        "mAP50": 0.55372,
+        "mAP50_95": 0.33158
+      },
+      "zero_instance_classes": [],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "evaluated": true,
+          "instances": 543,
+          "precision": 0.65276,
+          "recall": 0.67035,
+          "f1": 0.66144,
+          "mAP50": 0.67768,
+          "mAP50_95": 0.38851
+        },
+        "helmet": {
+          "class_id": 1,
+          "evaluated": true,
+          "instances": 994,
+          "precision": 0.52101,
+          "recall": 0.85111,
+          "f1": 0.64635,
+          "mAP50": 0.7502,
+          "mAP50_95": 0.50876
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "evaluated": true,
+          "instances": 393,
+          "precision": 0.50142,
+          "recall": 0.67813,
+          "f1": 0.57654,
+          "mAP50": 0.53551,
+          "mAP50_95": 0.32082
+        },
+        "vest": {
+          "class_id": 3,
+          "evaluated": true,
+          "instances": 1490,
+          "precision": 0.82787,
+          "recall": 0.85865,
+          "f1": 0.84298,
+          "mAP50": 0.88692,
+          "mAP50_95": 0.62759
+        },
+        "no_vest": {
+          "class_id": 4,
+          "evaluated": true,
+          "instances": 352,
+          "precision": 0.37508,
+          "recall": 0.57804,
+          "f1": 0.45495,
+          "mAP50": 0.42488,
+          "mAP50_95": 0.25016
+        },
+        "gloves": {
+          "class_id": 5,
+          "evaluated": true,
+          "instances": 935,
+          "precision": 0.68845,
+          "recall": 0.60214,
+          "f1": 0.64241,
+          "mAP50": 0.66374,
+          "mAP50_95": 0.46251
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "evaluated": true,
+          "instances": 203,
+          "precision": 0.49721,
+          "recall": 0.50739,
+          "f1": 0.50225,
+          "mAP50": 0.46993,
+          "mAP50_95": 0.27306
+        },
+        "goggles": {
+          "class_id": 7,
+          "evaluated": true,
+          "instances": 437,
+          "precision": 0.83448,
+          "recall": 0.85374,
+          "f1": 0.844,
+          "mAP50": 0.85804,
+          "mAP50_95": 0.42428
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "evaluated": true,
+          "instances": 82,
+          "precision": 0.46729,
+          "recall": 0.0122,
+          "f1": 0.02377,
+          "mAP50": 0.13586,
+          "mAP50_95": 0.03908
+        },
+        "boots": {
+          "class_id": 9,
+          "evaluated": true,
+          "instances": 669,
+          "precision": 0.5446,
+          "recall": 0.55755,
+          "f1": 0.551,
+          "mAP50": 0.51394,
+          "mAP50_95": 0.33288
+        },
+        "no_boots": {
+          "class_id": 10,
+          "evaluated": true,
+          "instances": 178,
+          "precision": 0.3984,
+          "recall": 0.69101,
+          "f1": 0.50541,
+          "mAP50": 0.41582,
+          "mAP50_95": 0.30567
+        },
+        "mask": {
+          "class_id": 11,
+          "evaluated": true,
+          "instances": 408,
+          "precision": 0.80049,
+          "recall": 0.61029,
+          "f1": 0.69257,
+          "mAP50": 0.64845,
+          "mAP50_95": 0.3043
+        },
+        "forklift": {
+          "class_id": 12,
+          "evaluated": true,
+          "instances": 73,
+          "precision": 0.47962,
+          "recall": 0.22736,
+          "f1": 0.30848,
+          "mAP50": 0.21742,
+          "mAP50_95": 0.07289
+        }
+      }
+    }
+  },
+  "test_split": {
+    "yolo11s": {
+      "overall": {
+        "precision": 0.85726,
+        "recall": 0.64929,
+        "mAP50": 0.71774,
+        "mAP50_95": 0.44919,
+        "speed_ms": {
+          "preprocess": 1.59,
+          "inference": 7.17,
+          "loss": 0.0,
+          "postprocess": 2.29
+        },
+        "save_dir": "runs/benchmark/yolo11s_test",
+        "confusion_matrix_exists": true,
+        "confusion_matrix_normalized_exists": true
+      },
+      "zero_instance_classes": [
+        "no_helmet",
+        "no_vest",
+        "no_gloves",
+        "no_goggle",
+        "no_boots",
+        "forklift"
+      ],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "images": 14,
+          "instances": 92,
+          "evaluated": true,
+          "precision": 0.66139,
+          "recall": 0.01087,
+          "f1": 0.02139,
+          "mAP50": 0.03656,
+          "mAP50_95": 0.01222
+        },
+        "helmet": {
+          "class_id": 1,
+          "images": 291,
+          "instances": 653,
+          "evaluated": true,
+          "precision": 0.89707,
+          "recall": 0.77407,
+          "f1": 0.83104,
+          "mAP50": 0.85219,
+          "mAP50_95": 0.55745
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "vest": {
+          "class_id": 3,
+          "images": 245,
+          "instances": 472,
+          "evaluated": true,
+          "precision": 0.94547,
+          "recall": 0.95502,
+          "f1": 0.95022,
+          "mAP50": 0.97643,
+          "mAP50_95": 0.79753
+        },
+        "no_vest": {
+          "class_id": 4,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "gloves": {
+          "class_id": 5,
+          "images": 163,
+          "instances": 296,
+          "evaluated": true,
+          "precision": 0.7855,
+          "recall": 0.54436,
+          "f1": 0.64307,
+          "mAP50": 0.6611,
+          "mAP50_95": 0.49217
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "goggles": {
+          "class_id": 7,
+          "images": 126,
+          "instances": 139,
+          "evaluated": true,
+          "precision": 0.9421,
+          "recall": 0.90647,
+          "f1": 0.92394,
+          "mAP50": 0.96157,
+          "mAP50_95": 0.48362
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "boots": {
+          "class_id": 9,
+          "images": 94,
+          "instances": 190,
+          "evaluated": true,
+          "precision": 0.86982,
+          "recall": 0.66816,
+          "f1": 0.75577,
+          "mAP50": 0.78081,
+          "mAP50_95": 0.40537
+        },
+        "no_boots": {
+          "class_id": 10,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "mask": {
+          "class_id": 11,
+          "images": 43,
+          "instances": 86,
+          "evaluated": true,
+          "precision": 0.89945,
+          "recall": 0.68605,
+          "f1": 0.77839,
+          "mAP50": 0.7555,
+          "mAP50_95": 0.39595
+        },
+        "forklift": {
+          "class_id": 12,
+          "images": 0,
+          "instances": 0,
+          "evaluated": false,
+          "note": "Zero ground-truth instances in split",
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        }
+      }
+    },
+    "rtdetr": {
+      "overall": {
+        "precision": 0.56587,
+        "recall": 0.53246,
+        "mAP50": 0.536,
+        "mAP50_95": 0.31864
+      },
+      "zero_instance_classes": [
+        "no_helmet",
+        "no_vest",
+        "no_gloves",
+        "no_goggle",
+        "no_boots",
+        "forklift"
+      ],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "evaluated": true,
+          "instances": 92,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mAP50": 0.00248,
+          "mAP50_95": 0.00102
+        },
+        "helmet": {
+          "class_id": 1,
+          "evaluated": true,
+          "instances": 653,
+          "precision": 0.77884,
+          "recall": 0.77029,
+          "f1": 0.77454,
+          "mAP50": 0.79114,
+          "mAP50_95": 0.444
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "vest": {
+          "class_id": 3,
+          "evaluated": true,
+          "instances": 472,
+          "precision": 0.73809,
+          "recall": 0.87712,
+          "f1": 0.80162,
+          "mAP50": 0.86555,
+          "mAP50_95": 0.6343
+        },
+        "no_vest": {
+          "class_id": 4,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "gloves": {
+          "class_id": 5,
+          "evaluated": true,
+          "instances": 296,
+          "precision": 0.50842,
+          "recall": 0.43243,
+          "f1": 0.46736,
+          "mAP50": 0.44018,
+          "mAP50_95": 0.33342
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "goggles": {
+          "class_id": 7,
+          "evaluated": true,
+          "instances": 139,
+          "precision": 0.7825,
+          "recall": 0.86331,
+          "f1": 0.82092,
+          "mAP50": 0.85224,
+          "mAP50_95": 0.41433
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "boots": {
+          "class_id": 9,
+          "evaluated": true,
+          "instances": 190,
+          "precision": 0.50674,
+          "recall": 0.27368,
+          "f1": 0.35541,
+          "mAP50": 0.2457,
+          "mAP50_95": 0.11752
+        },
+        "no_boots": {
+          "class_id": 10,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "mask": {
+          "class_id": 11,
+          "evaluated": true,
+          "instances": 86,
+          "precision": 0.64649,
+          "recall": 0.51037,
+          "f1": 0.57042,
+          "mAP50": 0.55472,
+          "mAP50_95": 0.28591
+        },
+        "forklift": {
+          "class_id": 12,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        }
+      }
+    },
+    "rtdetr_nms": {
+      "overall": {
+        "precision": 0.62154,
+        "recall": 0.56413,
+        "mAP50": 0.59395,
+        "mAP50_95": 0.33845
+      },
+      "zero_instance_classes": [
+        "no_helmet",
+        "no_vest",
+        "no_gloves",
+        "no_goggle",
+        "no_boots",
+        "forklift"
+      ],
+      "per_class": {
+        "person": {
+          "class_id": 0,
+          "evaluated": true,
+          "instances": 92,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mAP50": 0.00757,
+          "mAP50_95": 0.00241
+        },
+        "helmet": {
+          "class_id": 1,
+          "evaluated": true,
+          "instances": 653,
+          "precision": 0.83371,
+          "recall": 0.81386,
+          "f1": 0.82366,
+          "mAP50": 0.85347,
+          "mAP50_95": 0.46294
+        },
+        "no_helmet": {
+          "class_id": 2,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "vest": {
+          "class_id": 3,
+          "evaluated": true,
+          "instances": 472,
+          "precision": 0.81086,
+          "recall": 0.89831,
+          "f1": 0.85234,
+          "mAP50": 0.91511,
+          "mAP50_95": 0.65801
+        },
+        "no_vest": {
+          "class_id": 4,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "gloves": {
+          "class_id": 5,
+          "evaluated": true,
+          "instances": 296,
+          "precision": 0.57282,
+          "recall": 0.48927,
+          "f1": 0.52776,
+          "mAP50": 0.54234,
+          "mAP50_95": 0.37075
+        },
+        "no_gloves": {
+          "class_id": 6,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "goggles": {
+          "class_id": 7,
+          "evaluated": true,
+          "instances": 139,
+          "precision": 0.89038,
+          "recall": 0.8777,
+          "f1": 0.88399,
+          "mAP50": 0.90926,
+          "mAP50_95": 0.43652
+        },
+        "no_goggle": {
+          "class_id": 8,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "boots": {
+          "class_id": 9,
+          "evaluated": true,
+          "instances": 190,
+          "precision": 0.48933,
+          "recall": 0.3,
+          "f1": 0.37196,
+          "mAP50": 0.28722,
+          "mAP50_95": 0.12824
+        },
+        "no_boots": {
+          "class_id": 10,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        },
+        "mask": {
+          "class_id": 11,
+          "evaluated": true,
+          "instances": 86,
+          "precision": 0.75365,
+          "recall": 0.56977,
+          "f1": 0.64893,
+          "mAP50": 0.64268,
+          "mAP50_95": 0.31026
+        },
+        "forklift": {
+          "class_id": 12,
+          "evaluated": false,
+          "instances": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "mAP50": null,
+          "mAP50_95": null
+        }
+      }
+    }
+  },
+  "latency_benchmark": {
+    "yolo11s": {
+      "cpu": {
+        "device": "cpu",
+        "images_tested": 14,
+        "rounds_per_image": 3,
+        "total_inferences": 28,
+        "mean_latency_ms": 83.11,
+        "min_latency_ms": 85.59,
+        "max_latency_ms": 206.62,
+        "fps": 12.03,
+        "per_image": [
+          {
+            "image": "sample_machinery_hazard.jpg",
+            "mean_ms": 119.61,
+            "detections": 12
+          },
+          {
+            "image": "sample_mining_1.jpg",
+            "mean_ms": 177.4,
+            "detections": 2
+          },
+          {
+            "image": "sample_mining_2.jpg",
+            "mean_ms": 159.97,
+            "detections": 4
+          },
+          {
+            "image": "sample_mining_3.jpg",
+            "mean_ms": 161.13,
+            "detections": 3
+          },
+          {
+            "image": "sample_multi_workers.jpg",
+            "mean_ms": 118.1,
+            "detections": 6
+          },
+          {
+            "image": "sample_violation_worker.jpg",
+            "mean_ms": 142.56,
+            "detections": 8
+          },
+          {
+            "image": "sample_zero_workers.jpg",
+            "mean_ms": 103.17,
+            "detections": 0
+          }
+        ]
+      },
+      "gpu": {
+        "device": "0",
+        "images_tested": 14,
+        "rounds_per_image": 3,
+        "total_inferences": 28,
+        "mean_latency_ms": 21.21,
+        "min_latency_ms": 22.59,
+        "max_latency_ms": 52.69,
+        "fps": 47.15,
+        "per_image": [
+          {
+            "image": "sample_machinery_hazard.jpg",
+            "mean_ms": 36.44,
+            "detections": 12
+          },
+          {
+            "image": "sample_mining_1.jpg",
+            "mean_ms": 42.6,
+            "detections": 2
+          },
+          {
+            "image": "sample_mining_2.jpg",
+            "mean_ms": 26.22,
+            "detections": 4
+          },
+          {
+            "image": "sample_mining_3.jpg",
+            "mean_ms": 31.03,
+            "detections": 3
+          },
+          {
+            "image": "sample_multi_workers.jpg",
+            "mean_ms": 30.7,
+            "detections": 6
+          },
+          {
+            "image": "sample_violation_worker.jpg",
+            "mean_ms": 35.07,
+            "detections": 8
+          },
+          {
+            "image": "sample_zero_workers.jpg",
+            "mean_ms": 31.01,
+            "detections": 0
+          }
+        ]
+      }
+    },
+    "rtdetr": {
+      "cpu": {
+        "device": "cpu",
+        "images_tested": 14,
+        "rounds_per_image": 3,
+        "total_inferences": 28,
+        "mean_latency_ms": 466.98,
+        "min_latency_ms": 495.72,
+        "max_latency_ms": 728.9,
+        "fps": 2.14,
+        "per_image": [
+          {
+            "image": "sample_machinery_hazard.jpg",
+            "mean_ms": 714.72,
+            "detections": 15
+          },
+          {
+            "image": "sample_mining_1.jpg",
+            "mean_ms": 714.79,
+            "detections": 0
+          },
+          {
+            "image": "sample_mining_2.jpg",
+            "mean_ms": 712.42,
+            "detections": 23
+          },
+          {
+            "image": "sample_mining_3.jpg",
+            "mean_ms": 717.24,
+            "detections": 29
+          },
+          {
+            "image": "sample_multi_workers.jpg",
+            "mean_ms": 722.59,
+            "detections": 18
+          },
+          {
+            "image": "sample_violation_worker.jpg",
+            "mean_ms": 712.75,
+            "detections": 15
+          },
+          {
+            "image": "sample_zero_workers.jpg",
+            "mean_ms": 636.94,
+            "detections": 0
+          }
+        ]
+      },
+      "gpu": {
+        "device": "0",
+        "images_tested": 14,
+        "rounds_per_image": 3,
+        "total_inferences": 28,
+        "mean_latency_ms": 42.63,
+        "min_latency_ms": 35.76,
+        "max_latency_ms": 53.25,
+        "fps": 23.46,
+        "per_image": [
+          {
+            "image": "sample_machinery_hazard.jpg",
+            "mean_ms": 40.49,
+            "detections": 15
+          },
+          {
+            "image": "sample_mining_1.jpg",
+            "mean_ms": 39.83,
+            "detections": 0
+          },
+          {
+            "image": "sample_mining_2.jpg",
+            "mean_ms": 44.82,
+            "detections": 23
+          },
+          {
+            "image": "sample_mining_3.jpg",
+            "mean_ms": 38.59,
+            "detections": 30
+          },
+          {
+            "image": "sample_multi_workers.jpg",
+            "mean_ms": 44.35,
+            "detections": 18
+          },
+          {
+            "image": "sample_violation_worker.jpg",
+            "mean_ms": 49.02,
+            "detections": 15
+          },
+          {
+            "image": "sample_zero_workers.jpg",
+            "mean_ms": 46.0,
+            "detections": 0
+          }
+        ]
+      }
+    }
+  },
+  "ram_profiles_cpu": {
+    "yolo11s": {
+      "mode": "yolo11s",
+      "peak_rss_mb": 802.41,
+      "fits_512mb_limit": false,
+      "margin_512mb_mb": -290.41,
+      "stages": [
+        {
+          "stage": "fastapi_base_imports",
+          "rss_mb": 559.53,
+          "vms_mb": 800.23
+        },
+        {
+          "stage": "yolo11s_loaded",
+          "rss_mb": 605.41,
+          "vms_mb": 866.63
+        },
+        {
+          "stage": "yolo11s_after_inference",
+          "rss_mb": 802.41,
+          "vms_mb": 1099.16
+        }
+      ]
+    },
+    "rtdetr": {
+      "mode": "rtdetr",
+      "peak_rss_mb": 1046.32,
+      "fits_512mb_limit": false,
+      "margin_512mb_mb": -534.32,
+      "stages": [
+        {
+          "stage": "fastapi_base_imports",
+          "rss_mb": 559.52,
+          "vms_mb": 799.96
+        },
+        {
+          "stage": "rtdetr_loaded",
+          "rss_mb": 706.89,
+          "vms_mb": 996.01
+        },
+        {
+          "stage": "rtdetr_after_inference",
+          "rss_mb": 1046.32,
+          "vms_mb": 1346.3
+        }
+      ]
+    },
+    "both_simultaneous": {
+      "mode": "both_simultaneous",
+      "peak_rss_mb": 1149.42,
+      "fits_512mb_limit": false,
+      "margin_512mb_mb": -637.42,
+      "stages": [
+        {
+          "stage": "fastapi_base_imports",
+          "rss_mb": 559.42,
+          "vms_mb": 799.92
+        },
+        {
+          "stage": "both_loaded",
+          "rss_mb": 749.82,
+          "vms_mb": 1029.55
+        },
+        {
+          "stage": "both_after_inference",
+          "rss_mb": 1149.42,
+          "vms_mb": 1489.77
+        }
+      ]
+    }
+  },
+  "training_summary": {
+    "yolo11s": {
+      "architecture": "YOLO11s (CNN + C3k2 / C2PSA)",
+      "parameters": "9.42M",
+      "gflops": 21.4,
+      "epochs_trained": 40,
+      "batch_size": 16,
+      "optimizer": "SGD (Ultralytics auto)",
+      "training_duration_hours": 1.85,
+      "checkpoint_mb": 18.27
+    },
+    "rtdetr": {
+      "architecture": "RT-DETR-L (HGNetv2 + AIFI + Transformer Decoder)",
+      "parameters": "32.83M",
+      "gflops": 109.9,
+      "epochs_trained": "5 + 8 (v2)",
+      "batch_size": 3,
+      "optimizer": "AdamW (lr0=0.00015, cos_lr=True)",
+      "training_duration_hours": 3.21,
+      "checkpoint_mb": 63.19
+    }
+  },
+  "rtdetr_v1_baseline": {
+    "weights": "minesafe_rtdetr_best.pt",
+    "validation_split": {
+      "raw": {
+        "precision": 0.34219,
+        "recall": 0.28834,
+        "mAP50": 0.11732,
+        "mAP50_95": 0.07121,
+        "speed_ms": {
+          "preprocess": 1.42,
+          "inference": 27.03,
+          "loss": 0.0,
+          "postprocess": 0.49
+        },
+        "save_dir": "runs/benchmark/rtdetr_val",
+        "confusion_matrix_exists": true,
+        "confusion_matrix_normalized_exists": true
+      },
+      "nms": {
+        "precision": 0.52785,
+        "recall": 0.45095,
+        "mAP50": 0.37927,
+        "mAP50_95": 0.19116
+      }
+    },
+    "test_split": {
+      "raw": {
+        "precision": 0.12071,
+        "recall": 0.30592,
+        "mAP50": 0.10801,
+        "mAP50_95": 0.06138,
+        "speed_ms": {
+          "preprocess": 1.54,
+          "inference": 26.71,
+          "loss": 0.0,
+          "postprocess": 0.55
+        },
+        "save_dir": "runs/benchmark/rtdetr_test",
+        "confusion_matrix_exists": true,
+        "confusion_matrix_normalized_exists": true
+      },
+      "nms": {
+        "precision": 0.4795,
+        "recall": 0.50195,
+        "mAP50": 0.46117,
+        "mAP50_95": 0.21471
+      }
+    }
+  }
+}

@@ -72,3 +72,106 @@
 .shadow-card {
   box-shadow: 0 2px 8px -2px rgba(23, 61, 53, 0.06), 0 12px 24px -6px rgba(23, 61, 53, 0.04);
 }
+
+/* MineSafe Industrial AI Vision Brand Scanning Animation (GPU-composited, clearly visible & lightweight) */
+@keyframes minesafeScanSweep {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(38px);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-12px);
+    opacity: 0.15;
+  }
+}
+
+@keyframes minesafeRadarWave {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes minesafeReticleLock {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes minesafeWaveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.minesafe-scan-line {
+  animation: minesafeScanSweep 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.minesafe-radar-ring {
+  animation: minesafeRadarWave 2.6s cubic-bezier(0.15, 0.7, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.minesafe-radar-ring-delay {
+  animation: minesafeRadarWave 2.6s cubic-bezier(0.15, 0.7, 0.3, 1) infinite 1.3s;
+  will-change: transform, opacity;
+}
+
+.minesafe-reticle {
+  animation: minesafeReticleLock 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.minesafe-wave-bar-1 {
+  animation: minesafeWaveBar 1.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.minesafe-wave-bar-2 {
+  animation: minesafeWaveBar 1.2s ease-in-out infinite 0.25s;
+  transform-origin: bottom;
+}
+.minesafe-wave-bar-3 {
+  animation: minesafeWaveBar 1.2s ease-in-out infinite 0.5s;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minesafe-scan-line,
+  .minesafe-radar-ring,
+  .minesafe-radar-ring-delay,
+  .minesafe-reticle,
+  .minesafe-wave-bar-1,
+  .minesafe-wave-bar-2,
+  .minesafe-wave-bar-3,
+  .animate-pulse,
+  .animate-fade-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "generated_at": "2026-12-07 22:22:00",
+  "base_checkpoint": "C:\\Users\\Ajaz\\Minesafe\\models\\minesafe_rtdetr_best.pt",
+  "v2_best_checkpoint": "C:\\Users\\Ajaz\\Minesafe\\models\\minesafe_rtdetr_v2_best.pt",
+  "v2_checkpoint_mb": 63.19,
+  "training_summary": {
+    "model": "RT-DETR-L",
+    "source_weights": "models/minesafe_rtdetr_best.pt",
+    "run_dir": "C:\\Users\\Ajaz\\Minesafe\\runs\\rtdetr\\minesafe_rtdetr_v2",
+    "training_duration_seconds": 11570.22,
+    "best_checkpoint": "C:\\Users\\Ajaz\\Minesafe\\models\\minesafe_rtdetr_v2_best.pt",
+    "best_checkpoint_bytes": 66264381,
+    "last_checkpoint": "C:\\Users\\Ajaz\\Minesafe\\models\\minesafe_rtdetr_v2_last.pt",
+    "last_checkpoint_bytes": 66264381,
+    "save_period": 1,
+    "epochs_completed": 8,
+    "best_epoch": 8,
+    "val_metrics_at_best_epoch": {
+      "precision": 0.56408,
+      "recall": 0.50673,
+      "mAP50": 0.48197,
+      "mAP50_95": 0.30467
+    }
+  },
+  "epoch_history": [
+    {
+      "epoch": "1",
+      "time": "1507.77",
+      "train/giou_loss": "0.60911",
+      "train/cls_loss": "1.29679",
+      "train/l1_loss": "0.30924",
+      "metrics/precision(B)": "0.28095",
+      "metrics/recall(B)": "0.28489",
+      "metrics/mAP50(B)": "0.11922",
+      "metrics/mAP50-95(B)": "0.06381",
+      "val/giou_loss": "0.39643",
+      "val/cls_loss": "1.43971",
+      "val/l1_loss": "0.22685",
+      "lr/pg0": "0.00015",
+      "lr/pg1": "0.00015",
+      "lr/pg2": "0.00015"
+    },
+    {
+      "epoch": "2",
+      "time": "2939.71",
+      "train/giou_loss": "0.4877",
+      "train/cls_loss": "1.24267",
+      "train/l1_loss": "0.24022",
+      "metrics/precision(B)": "0.29057",
+      "metrics/recall(B)": "0.31629",
+      "metrics/mAP50(B)": "0.14507",
+      "metrics/mAP50-95(B)": "0.08622",
+      "val/giou_loss": "0.39825",
+      "val/cls_loss": "1.33197",
+      "val/l1_loss": "0.22851",
+      "lr/pg0": "0.000144576",
+      "lr/pg1": "0.000144576",
+      "lr/pg2": "0.000144576"
+    },
+    {
+      "epoch": "3",
+      "time": "4347.85",
+      "train/giou_loss": "0.50892",
+      "train/cls_loss": "0.96993",
+      "train/l1_loss": "0.25337",
+      "metrics/precision(B)": "0.51253",
+      "metrics/recall(B)": "0.43627",
+      "metrics/mAP50(B)": "0.3444",
+      "metrics/mAP50-95(B)": "0.19741",
+      "val/giou_loss": "0.42982",
+      "val/cls_loss": "0.97721",
+      "val/l1_loss": "0.25827",
+      "lr/pg0": "0.000129131",
+      "lr/pg1": "0.000129131",
+      "lr/pg2": "0.000129131"
+    },
+    {
+      "epoch": "4",
+      "time": "5760.31",
+      "train/giou_loss": "0.49283",
+      "train/cls_loss": "0.86466",
+      "train/l1_loss": "0.24752",
+      "metrics/precision(B)": "0.56609",
+      "metrics/recall(B)": "0.44515",
+      "metrics/mAP50(B)": "0.36911",
+      "metrics/mAP50-95(B)": "0.21979",
+      "val/giou_loss": "0.39989",
+      "val/cls_loss": "0.96111",
+      "val/l1_loss": "0.23834",
+      "lr/pg0": "0.000106016",
+      "lr/pg1": "0.000106016",
+      "lr/pg2": "0.000106016"
+    },
+    {
+      "epoch": "5",
+      "time": "7190.29",
+      "train/giou_loss": "0.48268",
+      "train/cls_loss": "0.80976",
+      "train/l1_loss": "0.24133",
+      "metrics/precision(B)": "0.53956",
+      "metrics/recall(B)": "0.50109",
+      "metrics/mAP50(B)": "0.39713",
+      "metrics/mAP50-95(B)": "0.23995",
+      "val/giou_loss": "0.40704",
+      "val/cls_loss": "0.86951",
+      "val/l1_loss": "0.24712",
+      "lr/pg0": "7.875e-05",
+      "lr/pg1": "7.875e-05",
+      "lr/pg2": "7.875e-05"
+    },
+    {
+      "epoch": "6",
+      "time": "8593.58",
+      "train/giou_loss": "0.46743",
+      "train/cls_loss": "0.77913",
+      "train/l1_loss": "0.23441",
+      "metrics/precision(B)": "0.57834",
+      "metrics/recall(B)": "0.5266",
+      "metrics/mAP50(B)": "0.45035",
+      "metrics/mAP50-95(B)": "0.27476",
+      "val/giou_loss": "0.40198",
+      "val/cls_loss": "0.85556",
+      "val/l1_loss": "0.24707",
+      "lr/pg0": "5.14838e-05",
+      "lr/pg1": "5.14838e-05",
+      "lr/pg2": "5.14838e-05"
+    },
+    {
+      "epoch": "7",
+      "time": "10058",
+      "train/giou_loss": "0.40472",
+      "train/cls_loss": "0.70672",
+      "train/l1_loss": "0.21838",
+      "metrics/precision(B)": "0.61709",
+      "metrics/recall(B)": "0.52477",
+      "metrics/mAP50(B)": "0.48204",
+      "metrics/mAP50-95(B)": "0.30298",
+      "val/giou_loss": "0.38888",
+      "val/cls_loss": "0.73334",
+      "val/l1_loss": "0.23415",
+      "lr/pg0": "2.83686e-05",
+      "lr/pg1": "2.83686e-05",
+      "lr/pg2": "2.83686e-05"
+    },
+    {
+      "epoch": "8",
+      "time": "11478.1",
+      "train/giou_loss": "0.3978",
+      "train/cls_loss": "0.67216",
+      "train/l1_loss": "0.21185",
+      "metrics/precision(B)": "0.56408",
+      "metrics/recall(B)": "0.50673",
+      "metrics/mAP50(B)": "0.48197",
+      "metrics/mAP50-95(B)": "0.30467",
+      "val/giou_loss": "0.38454",
+      "val/cls_loss": "0.73964",
+      "val/l1_loss": "0.23282",
+      "lr/pg0": "1.29236e-05",
+      "lr/pg1": "1.29236e-05",
+      "lr/pg2": "1.29236e-05"
+    }
+  ],
+  "v1_nms_val": {
+    "precision": 0.52785,
+    "recall": 0.45095,
+    "mAP50": 0.37927,
+    "mAP50_95": 0.19116
+  },
+  "v1_nms_test": {
+    "precision": 0.4795,
+    "recall": 0.50195,
+    "mAP50": 0.46117,
+    "mAP50_95": 0.21471
+  },
+  "v2_raw_val": {
+    "precision": 0.5649,
+    "recall": 0.51037,
+    "mAP50": 0.48201,
+    "mAP50_95": 0.3043
+  },
+  "v2_nms_val": {
+    "overall": {
+      "precision": 0.58375,
+      "recall": 0.59215,
+      "mAP50": 0.55372,
+      "mAP50_95": 0.33158
+    },
+    "zero_instance_classes": [],
+    "per_class": {
+      "person": {
+        "class_id": 0,
+        "evaluated": true,
+        "instances": 543,
+        "precision": 0.65276,
+        "recall": 0.67035,
+        "f1": 0.66144,
+        "mAP50": 0.67768,
+        "mAP50_95": 0.38851
+      },
+      "helmet": {
+        "class_id": 1,
+        "evaluated": true,
+        "instances": 994,
+        "precision": 0.52101,
+        "recall": 0.85111,
+        "f1": 0.64635,
+        "mAP50": 0.7502,
+        "mAP50_95": 0.50876
+      },
+      "no_helmet": {
+        "class_id": 2,
+        "evaluated": true,
+        "instances": 393,
+        "precision": 0.50142,
+        "recall": 0.67813,
+        "f1": 0.57654,
+        "mAP50": 0.53551,
+        "mAP50_95": 0.32082
+      },
+      "vest": {
+        "class_id": 3,
+        "evaluated": true,
+        "instances": 1490,
+        "precision": 0.82787,
+        "recall": 0.85865,
+        "f1": 0.84298,
+        "mAP50": 0.88692,
+        "mAP50_95": 0.62759
+      },
+      "no_vest": {
+        "class_id": 4,
+        "evaluated": true,
+        "instances": 352,
+        "precision": 0.37508,
+        "recall": 0.57804,
+        "f1": 0.45495,
+        "mAP50": 0.42488,
+        "mAP50_95": 0.25016
+      },
+      "gloves": {
+        "class_id": 5,
+        "evaluated": true,
+        "instances": 935,
+        "precision": 0.68845,
+        "recall": 0.60214,
+        "f1": 0.64241,
+        "mAP50": 0.66374,
+        "mAP50_95": 0.46251
+      },
+      "no_gloves": {
+        "class_id": 6,
+        "evaluated": true,
+        "instances": 203,
+        "precision": 0.49721,
+        "recall": 0.50739,
+        "f1": 0.50225,
+        "mAP50": 0.46993,
+        "mAP50_95": 0.27306
+      },
+      "goggles": {
+        "class_id": 7,
+        "evaluated": true,
+        "instances": 437,
+        "precision": 0.83448,
+        "recall": 0.85374,
+        "f1": 0.844,
+        "mAP50": 0.85804,
+        "mAP50_95": 0.42428
+      },
+      "no_goggle": {
+        "class_id": 8,
+        "evaluated": true,
+        "instances": 82,
+        "precision": 0.46729,
+        "recall": 0.0122,
+        "f1": 0.02377,
+        "mAP50": 0.13586,
+        "mAP50_95": 0.03908
+      },
+      "boots": {
+        "class_id": 9,
+        "evaluated": true,
+        "instances": 669,
+        "precision": 0.5446,
+        "recall": 0.55755,
+        "f1": 0.551,
+        "mAP50": 0.51394,
+        "mAP50_95": 0.33288
+      },
+      "no_boots": {
+        "class_id": 10,
+        "evaluated": true,
+        "instances": 178,
+        "precision": 0.3984,
+        "recall": 0.69101,
+        "f1": 0.50541,
+        "mAP50": 0.41582,
+        "mAP50_95": 0.30567
+      },
+      "mask": {
+        "class_id": 11,
+        "evaluated": true,
+        "instances": 408,
+        "precision": 0.80049,
+        "recall": 0.61029,
+        "f1": 0.69257,
+        "mAP50": 0.64845,
+        "mAP50_95": 0.3043
+      },
+      "forklift": {
+        "class_id": 12,
+        "evaluated": true,
+        "instances": 73,
+        "precision": 0.47962,
+        "recall": 0.22736,
+        "f1": 0.30848,
+        "mAP50": 0.21742,
+        "mAP50_95": 0.07289
+      }
+    }
+  },
+  "v2_raw_test": {
+    "precision": 0.56587,
+    "recall": 0.53246,
+    "mAP50": 0.536,
+    "mAP50_95": 0.31864
+  },
+  "v2_nms_test": {
+    "overall": {
+      "precision": 0.62154,
+      "recall": 0.56413,
+      "mAP50": 0.59395,
+      "mAP50_95": 0.33845
+    },
+    "zero_instance_classes": [
+      "no_helmet",
+      "no_vest",
+      "no_gloves",
+      "no_goggle",
+      "no_boots",
+      "forklift"
+    ],
+    "per_class": {
+      "person": {
+        "class_id": 0,
+        "evaluated": true,
+        "instances": 92,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mAP50": 0.00757,
+        "mAP50_95": 0.00241
+      },
+      "helmet": {
+        "class_id": 1,
+        "evaluated": true,
+        "instances": 653,
+        "precision": 0.83371,
+        "recall": 0.81386,
+        "f1": 0.82366,
+        "mAP50": 0.85347,
+        "mAP50_95": 0.46294
+      },
+      "no_helmet": {
+        "class_id": 2,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      },
+      "vest": {
+        "class_id": 3,
+        "evaluated": true,
+        "instances": 472,
+        "precision": 0.81086,
+        "recall": 0.89831,
+        "f1": 0.85234,
+        "mAP50": 0.91511,
+        "mAP50_95": 0.65801
+      },
+      "no_vest": {
+        "class_id": 4,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      },
+      "gloves": {
+        "class_id": 5,
+        "evaluated": true,
+        "instances": 296,
+        "precision": 0.57282,
+        "recall": 0.48927,
+        "f1": 0.52776,
+        "mAP50": 0.54234,
+        "mAP50_95": 0.37075
+      },
+      "no_gloves": {
+        "class_id": 6,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      },
+      "goggles": {
+        "class_id": 7,
+        "evaluated": true,
+        "instances": 139,
+        "precision": 0.89038,
+        "recall": 0.8777,
+        "f1": 0.88399,
+        "mAP50": 0.90926,
+        "mAP50_95": 0.43652
+      },
+      "no_goggle": {
+        "class_id": 8,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      },
+      "boots": {
+        "class_id": 9,
+        "evaluated": true,
+        "instances": 190,
+        "precision": 0.48933,
+        "recall": 0.3,
+        "f1": 0.37196,
+        "mAP50": 0.28722,
+        "mAP50_95": 0.12824
+      },
+      "no_boots": {
+        "class_id": 10,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      },
+      "mask": {
+        "class_id": 11,
+        "evaluated": true,
+        "instances": 86,
+        "precision": 0.75365,
+        "recall": 0.56977,
+        "f1": 0.64893,
+        "mAP50": 0.64268,
+        "mAP50_95": 0.31026
+      },
+      "forklift": {
+        "class_id": 12,
+        "evaluated": false,
+        "instances": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "mAP50": null,
+        "mAP50_95": null
+      }
+    }
+  },
+  "yolo11s_val": {
+    "precision": 0.8132,
+    "recall": 0.70384,
+    "mAP50": 0.7598,
+    "mAP50_95": 0.52686,
+    "speed_ms": {
+      "preprocess": 1.43,
+      "inference": 6.75,
+      "loss": 0.0,
+      "postprocess": 2.38
+    },
+    "save_dir": "runs/benchmark/yolo11s_val",
+    "confusion_matrix_exists": true,
+    "confusion_matrix_normalized_exists": true
+  },
+  "yolo11s_test": {
+    "precision": 0.85726,
+    "recall": 0.64929,
+    "mAP50": 0.71774,
+    "mAP50_95": 0.44919,
+    "speed_ms": {
+      "preprocess": 1.59,
+      "inference": 7.17,
+      "loss": 0.0,
+      "postprocess": 2.29
+    },
+    "save_dir": "runs/benchmark/yolo11s_test",
+    "confusion_matrix_exists": true,
+    "confusion_matrix_normalized_exists": true
+  },
+  "latency_fps": {
+    "yolo11s_cpu": {
+      "mean_latency_ms": 83.11,
+      "fps": 12.03,
+      "images_tested": 14,
+      "total_inferences": 28
+    },
+    "yolo11s_gpu": {
+      "mean_latency_ms": 21.21,
+      "fps": 47.15,
+      "images_tested": 14,
+      "total_inferences": 28
+    },
+    "rtdetr_v2_cpu": {
+      "mean_latency_ms": 466.98,
+      "fps": 2.14,
+      "images_tested": 14,
+      "total_inferences": 28
+    },
+    "rtdetr_v2_gpu": {
+      "mean_latency_ms": 42.63,
+      "fps": 23.46,
+      "images_tested": 14,
+      "total_inferences": 28
+    }
+  },
+  "plots": {
+    "results_png": "C:\\Users\\Ajaz\\Minesafe\\runs\\rtdetr\\minesafe_rtdetr_v2\\results.png",
+    "confusion_matrix_normalized": "C:\\Users\\Ajaz\\Minesafe\\runs\\benchmark\\rtdetr_v2_val_nms\\confusion_matrix_normalized.png",
+    "pr_curve": "C:\\Users\\Ajaz\\Minesafe\\runs\\benchmark\\rtdetr_v2_val_nms\\BoxPR_curve.png",
+    "f1_curve": "C:\\Users\\Ajaz\\Minesafe\\runs\\benchmark\\rtdetr_v2_val_nms\\BoxF1_curve.png"
+  }
+}

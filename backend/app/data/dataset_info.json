@@ -1,0 +1,278 @@
+{
+  "harmonized_dataset": {
+    "name": "MineSafe Harmonized PPE Dataset (processed_dataset)",
+    "total_images": 11684,
+    "total_annotations": 37415,
+    "num_classes": 13,
+    "splits": {
+      "train": {
+        "images": 8827,
+        "percentage": 75.5,
+        "annotations": 28670
+      },
+      "valid": {
+        "images": 1985,
+        "percentage": 17.0,
+        "annotations": 6757
+      },
+      "test": {
+        "images": 872,
+        "percentage": 7.5,
+        "annotations": 1988,
+        "zero_instance_classes": [
+          "no_helmet",
+          "no_vest",
+          "no_gloves",
+          "no_goggle",
+          "no_boots",
+          "forklift"
+        ],
+        "note": "Six violation/machinery classes have 0 ground-truth labels in the holdout test split because only two of the four original sources shipped pre-existing test splits. All 13 classes are fully represented in the validation split."
+      }
+    },
+    "cleaning_summary": {
+      "raw_candidate_images": 16494,
+      "raw_bounding_boxes": 42264,
+      "excluded_files": 4810,
+      "empty_label_files_removed": 3756,
+      "superseded_low_res_duplicates_removed": 1026,
+      "internal_and_leakage_duplicates_removed": 27,
+      "quarantined_polygon_files": 1
+    }
+  },
+  "original_datasets": [
+    {
+      "id": "construction-ppe",
+      "name": "Ultralytics Construction-PPE",
+      "source_url": "https://docs.ultralytics.com/datasets/detect/construction-ppe",
+      "secondary_url": "https://platform.ultralytics.com/ultralytics/datasets/construction-ppe",
+      "source_identifier": "Ultralytics Construction-PPE (Nov 2026)",
+      "license": "CC BY 4.0",
+      "total_images": 1000,
+      "total_annotations": 14863,
+      "num_original_classes": 12,
+      "splits": {
+        "train": 800,
+        "valid": 200,
+        "test": 0
+      },
+      "original_classes": [
+        "helmet",
+        "gloves",
+        "vest",
+        "boots",
+        "goggles",
+        "Person",
+        "no_helmet",
+        "no_goggle",
+        "no_gloves",
+        "no_boots",
+        "forklift",
+        "no_vest"
+      ],
+      "notes": "High-definition construction photography (~14.8 annotations/image) providing direct negative violation labels and forklift machinery labels."
+    },
+    {
+      "id": "20250731-ppe2286y",
+      "name": "20250731-ppe2286y (Roboflow Universe)",
+      "source_url": "https://universe.roboflow.com/ying2001/20250731-ppe2286-m0ega",
+      "secondary_url": null,
+      "source_identifier": "ying2001/20250731-ppe2286-m0ega",
+      "license": "CC BY 4.0",
+      "total_images": 2286,
+      "total_annotations": 6038,
+      "num_original_classes": 4,
+      "splits": {
+        "train": 1829,
+        "valid": 457,
+        "test": 0
+      },
+      "original_classes": [
+        "Helmet",
+        "NoHelmet",
+        "NoVest",
+        "Vest"
+      ],
+      "notes": "Focuses specifically on hard-hat and safety-vest compliance as well as direct missing-helmet and missing-vest violations."
+    },
+    {
+      "id": "atharion-v1.0-public",
+      "name": "Atharion PPE Detection Dataset v1.0-public",
+      "source_url": "https://docs.ultralytics.com/datasets/detect/construction-ppe/",
+      "secondary_url": "https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety",
+      "source_identifier": "Atharion Group 17 (Curated from Ultralytics Construction-PPE 1.0.0 & Roboflow Construction Site Safety v28)",
+      "license": "AGPL-3.0 / CC BY 4.0",
+      "total_images": 1130,
+      "total_annotations": 5355,
+      "num_original_classes": 3,
+      "splits": {
+        "train": 791,
+        "valid": 170,
+        "test": 169
+      },
+      "original_classes": [
+        "Person",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "notes": "Scene-grouped leakage-free dataset. The 104 unique Roboflow Construction Site Safety v28 images were retained while 1,026 lower-resolution duplicates of Ultralytics Construction-PPE were deduplicated."
+    },
+    {
+      "id": "ppe-detection-hf",
+      "name": "PPE Detection (Local Hugging Face / Roboflow Archive)",
+      "source_url": "https://universe.roboflow.com/tanish-y7iqo/ppe-detection_data-adcya/dataset/3",
+      "secondary_url": null,
+      "source_identifier": "tanish-y7iqo/ppe-detection_data-adcya (v3)",
+      "license": "CC BY 4.0",
+      "total_images": 12078,
+      "total_annotations": 16008,
+      "num_original_classes": 6,
+      "splits": {
+        "train": 8774,
+        "valid": 2070,
+        "test": 1234
+      },
+      "original_classes": [
+        "Gloves",
+        "Vest",
+        "goggles",
+        "helmet",
+        "mask",
+        "safety_shoe"
+      ],
+      "notes": "Primary contributor of dust/respiration mask and protective footwear (safety_shoe -> boots) annotations. Cleaned to remove 3,756 unannotated empty-label files, cross-split duplicates, and 1 polygon segmentation file."
+    }
+  ],
+  "classes": [
+    {
+      "id": 0,
+      "name": "person",
+      "label": "Worker / Person",
+      "category": "worker",
+      "train_boxes": 2100,
+      "valid_boxes": 543,
+      "test_boxes": 92,
+      "total_boxes": 2735
+    },
+    {
+      "id": 1,
+      "name": "helmet",
+      "label": "Safety Helmet",
+      "category": "compliant",
+      "train_boxes": 5225,
+      "valid_boxes": 994,
+      "test_boxes": 653,
+      "total_boxes": 6872
+    },
+    {
+      "id": 2,
+      "name": "no_helmet",
+      "label": "NO HELMET",
+      "category": "violation",
+      "train_boxes": 1594,
+      "valid_boxes": 393,
+      "test_boxes": 0,
+      "total_boxes": 1987
+    },
+    {
+      "id": 3,
+      "name": "vest",
+      "label": "Hi-Vis Vest",
+      "category": "compliant",
+      "train_boxes": 5723,
+      "valid_boxes": 1490,
+      "test_boxes": 472,
+      "total_boxes": 7685
+    },
+    {
+      "id": 4,
+      "name": "no_vest",
+      "label": "NO VEST",
+      "category": "violation",
+      "train_boxes": 1273,
+      "valid_boxes": 352,
+      "test_boxes": 0,
+      "total_boxes": 1625
+    },
+    {
+      "id": 5,
+      "name": "gloves",
+      "label": "Safety Gloves",
+      "category": "compliant",
+      "train_boxes": 3363,
+      "valid_boxes": 935,
+      "test_boxes": 296,
+      "total_boxes": 4594
+    },
+    {
+      "id": 6,
+      "name": "no_gloves",
+      "label": "NO GLOVES",
+      "category": "violation",
+      "train_boxes": 839,
+      "valid_boxes": 203,
+      "test_boxes": 0,
+      "total_boxes": 1042
+    },
+    {
+      "id": 7,
+      "name": "goggles",
+      "label": "Safety Goggles",
+      "category": "compliant",
+      "train_boxes": 1606,
+      "valid_boxes": 437,
+      "test_boxes": 139,
+      "total_boxes": 2182
+    },
+    {
+      "id": 8,
+      "name": "no_goggle",
+      "label": "NO GOGGLES",
+      "category": "violation",
+      "train_boxes": 265,
+      "valid_boxes": 82,
+      "test_boxes": 0,
+      "total_boxes": 347
+    },
+    {
+      "id": 9,
+      "name": "boots",
+      "label": "Steel-Toe Boots",
+      "category": "compliant",
+      "train_boxes": 3631,
+      "valid_boxes": 669,
+      "test_boxes": 190,
+      "total_boxes": 4490
+    },
+    {
+      "id": 10,
+      "name": "no_boots",
+      "label": "NO BOOTS",
+      "category": "violation",
+      "train_boxes": 569,
+      "valid_boxes": 178,
+      "test_boxes": 0,
+      "total_boxes": 747
+    },
+    {
+      "id": 11,
+      "name": "mask",
+      "label": "Dust / Respiration Mask",
+      "category": "compliant",
+      "train_boxes": 2267,
+      "valid_boxes": 408,
+      "test_boxes": 86,
+      "total_boxes": 2761
+    },
+    {
+      "id": 12,
+      "name": "forklift",
+      "label": "Forklift / Heavy Machinery",
+      "category": "machinery",
+      "train_boxes": 275,
+      "valid_boxes": 73,
+      "test_boxes": 0,
+      "total_boxes": 348
+    }
+  ]
+}

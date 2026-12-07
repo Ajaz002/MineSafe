@@ -33,6 +33,7 @@ def get_history(
                 "id": e.id,
                 "timestamp": e.timestamp.strftime("%Y-%m-%d %H:%M:%S"),
                 "source_type": e.source_type,
+                "model_name": getattr(e, "model_name", None) or "YOLO11s",
                 "zone": e.zone,
                 "total_persons": e.total_persons,
                 "total_violations": e.total_violations,

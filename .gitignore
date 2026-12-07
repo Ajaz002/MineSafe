@@ -34,10 +34,12 @@ runs/
 .backup/
 
 # Base Pretrained Weights & Intermediate Checkpoints
-# (The trained production best checkpoint `models/minesafe_yolo11s_best.pt` is 18.3 MB and tracked)
+# (Trained production best checkpoints in models/*_best.pt are kept trackable)
 yolo11n.pt
 yolo11s.pt
+rtdetr-l.pt
 models/minesafe_yolo11s_last.pt
+models/*_last.pt
 *.weights
 
 # Local SQLite Database & Audit Cache

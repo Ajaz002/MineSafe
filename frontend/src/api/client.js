@@ -4,37 +4,11 @@
  * avoiding any cross-origin/CORS discrepancies between localhost, 127.0.0.1, or remote hosts.
  */
 
-const IS_LOCALHOST =
-  typeof window !== 'undefined' &&
-  window.location.hostname &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-
-const REMOTE_CANDIDATES = [
-  'https://minesafe-ajaz.onrender.com',
-  'https://minesafe-azjz.onrender.com'
-];
-
-export let API_BASE_URL = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '')
-  : (IS_LOCALHOST ? '' : REMOTE_CANDIDATES[0]);
-
-async function apiFetch(path, options) {
-  if (IS_LOCALHOST || import.meta.env.VITE_API_URL) {
-    return fetch(`${API_BASE_URL}${path}`, options);
-  }
-  for (const base of [API_BASE_URL, ...REMOTE_CANDIDATES.filter(b => b !== API_BASE_URL)]) {
-    try {
-      const res = await fetch(`${base}${path}`, options);
-      if (res.status !== 404) {
-        API_BASE_URL = base;
-        return res;
-      }
-    } catch {
-      // Try next candidate
-    }
-  }
-  return fetch(`${API_BASE_URL}${path}`, options);
-}
+export const API_BASE_URL = import.meta.env.VITE_API_URL 
+  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '') 
+  : ((typeof window !== 'undefined' && window.location.hostname && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'))
+      ? ''
+      : 'https://minesafe-ajaz.onrender.com');
 
 export function resolveMediaUrl(url) {
   if (!url) return '';
@@ -45,55 +19,15 @@ export function resolveMediaUrl(url) {
   return url;
 }
 
-async function compressImageForUpload(file, maxDim = 800, quality = 0.82) {
-  if (typeof document === 'undefined' || !file || !file.type?.startsWith('image/')) {
-    return file;
-  }
-  return new Promise((resolve) => {
-    const img = new Image();
-    const objUrl = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(objUrl);
-      const { width, height } = img;
-      if (width <= maxDim && height <= maxDim && file.size <= 150 * 1024) {
-        resolve(file);
-        return;
-      }
-      const scale = Math.min(1, maxDim / Math.max(width, height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob(
-        (blob) => {
-          if (blob) {
-            resolve(new File([blob], (file.name || 'upload').replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
-          } else {
-            resolve(file);
-          }
-        },
-        'image/jpeg',
-        quality
-      );
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(objUrl);
-      resolve(file);
-    };
-    img.src = objUrl;
-  });
-}
-
-export async function detectImageAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45) {
-  const optimizedFile = await compressImageForUpload(file);
+export async function detectImageAPI(file, zone = 'Site Inspection', conf = 0.35, iou = 0.45, model = 'yolo11s') {
   const formData = new FormData();
-  formData.append('file', optimizedFile);
+  formData.append('file', file);
   formData.append('zone', zone);
   formData.append('conf_threshold', conf.toString());
   formData.append('iou_threshold', iou.toString());
+  formData.append('model', model);
 
-  const response = await apiFetch(`/api/detect/image`, {
+  const response = await fetch(`${API_BASE_URL}/api/detect/image`, {
     method: 'POST',
     body: formData
   });
@@ -111,12 +45,15 @@ export async function detectImageAPI(file, zone = 'Sector Alpha', conf = 0.35, i
   return await response.json();
 }
 
-export async function detectFrameAPI(base64Frame, conf = 0.35) {
+export async function detectFrameAPI(base64Frame, conf = 0.35, model = 'yolo11s', annotate = true, iou = 0.45) {
   const formData = new FormData();
   formData.append('frame_data', base64Frame);
   formData.append('conf_threshold', conf.toString());
+  formData.append('iou_threshold', iou.toString());
+  formData.append('model', model);
+  formData.append('annotate', annotate ? 'true' : 'false');
 
-  const response = await apiFetch(`/api/detect/frame`, {
+  const response = await fetch(`${API_BASE_URL}/api/detect/frame`, {
     method: 'POST',
     body: formData
   });
@@ -132,15 +69,28 @@ export async function detectFrameAPI(base64Frame, conf = 0.35) {
   return await response.json();
 }
 
-export async function detectVideoAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45, frameStride = 5) {
+export async function warmupModelAPI(model = 'yolo11s') {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/warmup?model=${encodeURIComponent(model)}`, {
+      method: 'POST'
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function detectVideoAPI(file, zone = 'Sector Alpha', conf = 0.35, iou = 0.45, frameStride = 5, model = 'yolo11s') {
   const formData = new FormData();
   formData.append('file', file);
   formData.append('zone', zone);
   formData.append('conf_threshold', conf.toString());
   formData.append('iou_threshold', iou.toString());
   formData.append('frame_stride', frameStride.toString());
+  formData.append('model', model);
 
-  const response = await apiFetch(`/api/detect/video`, {
+  const response = await fetch(`${API_BASE_URL}/api/detect/video`, {
     method: 'POST',
     body: formData
   });
@@ -163,13 +113,18 @@ export async function saveWebcamSessionAPI(sessionData) {
   formData.append('total_frames', (sessionData.total_frames || 0).toString());
   formData.append('total_workers', (sessionData.total_workers || 0).toString());
   formData.append('total_violations', (sessionData.total_violations || 0).toString());
-  formData.append('compliance_rate', (sessionData.compliance_rate || 100).toString());
-  formData.append('is_compliant', (sessionData.is_compliant !== false).toString());
+  if (sessionData.compliance_rate !== null && sessionData.compliance_rate !== undefined) {
+    formData.append('compliance_rate', sessionData.compliance_rate.toString());
+  }
+  if (sessionData.is_compliant !== null && sessionData.is_compliant !== undefined) {
+    formData.append('is_compliant', Boolean(sessionData.is_compliant).toString());
+  }
+  formData.append('model', sessionData.model || 'yolo11s');
   if (sessionData.snapshot_base64) {
     formData.append('snapshot_base64', sessionData.snapshot_base64);
   }
 
-  const response = await apiFetch(`/api/detect/webcam/session`, {
+  const response = await fetch(`${API_BASE_URL}/api/detect/webcam/session`, {
     method: 'POST',
     body: formData
   });
@@ -180,9 +135,10 @@ export async function saveWebcamSessionAPI(sessionData) {
   return await response.json();
 }
 
-export async function fetchAnalyticsAPI() {
+export async function fetchAnalyticsAPI(model = 'all') {
   try {
-    const res = await apiFetch(`/api/analytics/summary`);
+    const qs = model && model !== 'all' ? `?model=${encodeURIComponent(model)}` : '';
+    const res = await fetch(`${API_BASE_URL}/api/analytics/summary${qs}`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {
@@ -190,9 +146,24 @@ export async function fetchAnalyticsAPI() {
   }
 }
 
+export async function fetchReportsSummaryAPI(model = 'all') {
+  try {
+    const qs = model && model !== 'all' ? `?model=${encodeURIComponent(model)}` : '';
+    const res = await fetch(`${API_BASE_URL}/api/reports/summary${qs}`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export function getReportExportCsvUrl(reportType = 'events') {
+  return `${API_BASE_URL}/api/reports/export/csv?report_type=${encodeURIComponent(reportType)}`;
+}
+
 export async function fetchHistoryAPI(limit = 50) {
   try {
-    const res = await apiFetch(`/api/history?limit=${limit}`);
+    const res = await fetch(`${API_BASE_URL}/api/history?limit=${limit}`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {
@@ -202,7 +173,27 @@ export async function fetchHistoryAPI(limit = 50) {
 
 export async function fetchSystemHealthAPI() {
   try {
-    const res = await apiFetch(`/api/system/health`);
+    const res = await fetch(`${API_BASE_URL}/api/system/health`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchModelComparisonAPI() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/models/benchmark`);
+    if (!res.ok) throw new Error();
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchDatasetInfoAPI() {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/system/dataset`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {
@@ -212,7 +203,7 @@ export async function fetchSystemHealthAPI() {
 
 export async function fetchSettingsAPI() {
   try {
-    const res = await apiFetch(`/api/settings`);
+    const res = await fetch(`${API_BASE_URL}/api/settings`);
     if (!res.ok) throw new Error();
     return await res.json();
   } catch {
@@ -221,7 +212,7 @@ export async function fetchSettingsAPI() {
 }
 
 export async function updateSettingsAPI(settings) {
-  const res = await apiFetch(`/api/settings`, {
+  const res = await fetch(`${API_BASE_URL}/api/settings`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(settings)

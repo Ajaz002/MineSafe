@@ -12,6 +12,7 @@ class DetectionEvent(Base):
     id = Column(String, primary_key=True, index=True)
     timestamp = Column(DateTime, default=datetime.utcnow, index=True)
     source_type = Column(String, default="image")  # image, webcam, video, rtsp
+    model_name = Column(String, default="YOLO11s")
     zone = Column(String, default="Sector Alpha")
     total_persons = Column(Integer, default=0)
     total_violations = Column(Integer, default=0)

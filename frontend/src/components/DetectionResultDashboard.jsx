@@ -1,18 +1,12 @@
 import React, { useState } from 'react';
 import { 
-  ShieldCheck, 
   AlertTriangle, 
   AlertCircle,
   Download, 
   RotateCcw, 
   FileText, 
   Clock, 
-  MapPin, 
-  UserCheck, 
-  Users, 
-  Layers, 
   CheckCircle2, 
-  XCircle, 
   HardHat, 
   Shirt, 
   Glasses, 
@@ -40,11 +34,13 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
   const detections = result.detections || [];
   const totalDetections = result.total_detections ?? detections.length;
 
-  // Zero workers handling: If zero workers are detected, show "Unable to calculate compliance", never 100%
-  const hasZeroWorkers = totalWorkers === 0;
-  const isCompliant = !hasZeroWorkers && (result.is_compliant === true || compliance.is_site_compliant === true) && totalViolations === 0;
-  const isViolation = totalViolations > 0 || result.is_compliant === false || compliance.is_site_compliant === false;
-  const complianceRate = hasZeroWorkers ? null : (result.compliance_rate ?? compliance.compliance_rate ?? (isCompliant ? 100 : 0));
+  // Zero workers handling: if zero workers AND zero violations, N/A ("Unable to calculate compliance", never 100%).
+  // If direct violation tags (e.g., no_helmet / no_vest) exist without full-body person boxes, flag violation at 0%.
+  const hasZeroWorkersNoViolations = totalWorkers === 0 && totalViolations === 0;
+  const isCompliant = !hasZeroWorkersNoViolations && (result.is_compliant === true || compliance.is_site_compliant === true) && totalViolations === 0;
+  const complianceRate = hasZeroWorkersNoViolations
+    ? null
+    : (result.compliance_rate ?? compliance.compliance_rate ?? (totalViolations > 0 ? 0 : isCompliant ? 100 : 0));
 
   // Equipment detection flags
   const detectedClasses = new Set(detections.map(d => d.class_name));
@@ -97,17 +93,17 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
           </div>
 
           <h1 className="text-2xl font-bold text-[#202A27] dark:text-[#F5F7F6]">
-            {hasZeroWorkers 
+            {hasZeroWorkersNoViolations
               ? 'Unable to calculate compliance'
-              : isCompliant 
-              ? 'Workplace Compliance Verified' 
+              : isCompliant
+              ? 'Workplace Compliance Verified'
               : 'Safety Compliance Violation Flagged'}
           </h1>
           <p className="text-xs text-[#78827D] mt-1">
-            {hasZeroWorkers ? (
-              <span>Zero workers detected in the scene. PPE compliance cannot be calculated.</span>
+            {hasZeroWorkersNoViolations ? (
+              <span>Zero workers detected in the scene. PPE compliance cannot be calculated. &bull; Model: <span className="font-mono text-[#173D35] dark:text-[#2DD4BF] font-semibold">{result.model_loaded || 'YOLO11s'}</span></span>
             ) : (
-              <span>Zone: <strong className="text-[#202A27] dark:text-[#F5F7F6]">{result.zone || 'Sector Alpha'}</strong> &bull; Model: <span className="font-mono text-[#173D35] dark:text-[#2DD4BF] font-semibold">{result.model_loaded || 'YOLO11s-Production'}</span></span>
+              <span>Evaluated Personnel: <strong className="text-[#202A27] dark:text-[#F5F7F6]">{totalWorkers}</strong> &bull; Violations: <strong className="text-[#202A27] dark:text-[#F5F7F6]">{totalViolations}</strong> &bull; Model: <span className="font-mono text-[#173D35] dark:text-[#2DD4BF] font-semibold">{result.model_loaded || 'YOLO11s'}</span></span>
             )}
           </p>
         </div>
@@ -147,7 +143,7 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
         <div className="bg-white dark:bg-[#19221F] border border-[#E2E8E5] dark:border-[#24302B] p-5 rounded-2xl shadow-soft">
           <span className="text-[11px] font-semibold text-[#78827D] block mb-1">Compliance Status</span>
           <div className="flex items-center gap-2">
-            {hasZeroWorkers ? (
+            {hasZeroWorkersNoViolations ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#78827D]/10 text-[#78827D] border border-[#78827D]/30">
                 <AlertCircle className="w-4 h-4 text-[#78827D]" />
                 <span>Unable to calculate compliance</span>
@@ -164,7 +160,7 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
             )}
           </div>
           <span className="text-[10px] text-[#78827D] block mt-2">
-            {hasZeroWorkers
+            {hasZeroWorkersNoViolations
               ? 'Zero workers detected in evidence'
               : isCompliant 
               ? 'Meets mandatory site PPE rules' 
@@ -175,7 +171,7 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
         {/* Compliance Rate Card */}
         <div className="bg-white dark:bg-[#19221F] border border-[#E2E8E5] dark:border-[#24302B] p-5 rounded-2xl shadow-soft">
           <span className="text-[11px] font-semibold text-[#78827D] block mb-1">Compliance Score</span>
-          {hasZeroWorkers ? (
+          {hasZeroWorkersNoViolations ? (
             <div className="text-xl font-bold font-mono text-[#78827D] mt-1">
               N/A
             </div>
@@ -188,7 +184,7 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
             </div>
           )}
           <span className="text-[10px] text-[#78827D] block mt-1">
-            {hasZeroWorkers ? 'Unable to calculate compliance' : 'Target Standard: \u2265 90.0%'}
+            {hasZeroWorkersNoViolations ? 'Unable to calculate compliance' : 'Target Standard: \u2265 90.0%'}
           </span>
         </div>
 
@@ -210,7 +206,9 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
             {isVideo ? `${result.evaluated_frames || 0} frames` : `${result.inference_time_ms || 213} ms`}
           </div>
           <span className="text-[10px] text-[#78827D] block mt-1">
-            {isVideo ? `Video Duration: ${result.duration_seconds || 0}s` : 'High-Speed YOLO Inference'}
+            {isVideo
+              ? `Video Duration: ${result.duration_seconds || 0}s (${result.model_loaded || 'YOLO11s'})`
+              : `${result.model_loaded || 'YOLO11s'} Vision Inference`}
           </span>
         </div>
 
@@ -228,7 +226,7 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
                 Visual Inspection Evidence
               </h3>
 
-              {!isVideo && (result.local_original_url || result.original_url) && (
+              {!isVideo && result.original_url && (
                 <div className="flex items-center gap-1 bg-[#F5F7F6] dark:bg-[#141C19] p-1 rounded-xl border border-[#E2E8E5] dark:border-[#24302B]">
                   <button
                     onClick={() => setViewMode('annotated')}
@@ -259,24 +257,13 @@ export default function DetectionResultDashboard({ result, onReset, onViewHistor
               {isVideo ? (
                 <video
                   src={resolveMediaUrl(result.annotated_video_url || result.original_video_url)}
-                  poster={result.preview_frame || undefined}
                   controls
                   playsInline
                   className="w-full h-full object-contain"
                 />
               ) : (
                 <img
-                  src={
-                    viewMode === 'annotated'
-                      ? (result.annotated_image || resolveMediaUrl(result.image_url))
-                      : (result.local_original_url || resolveMediaUrl(result.original_url) || result.annotated_image)
-                  }
-                  onError={(e) => {
-                    const fallback = result.local_original_url || result.annotated_image;
-                    if (fallback && e.currentTarget.src !== fallback) {
-                      e.currentTarget.src = fallback;
-                    }
-                  }}
+                  src={resolveMediaUrl(viewMode === 'annotated' ? (result.annotated_image || result.image_url) : result.original_url)}
                   alt="Inspection Evidence"
                   className="w-full h-full object-contain"
                 />

@@ -6,3 +6,4 @@ that look for `main:app` in the repository root.
 from backend.app.main import app
 
 __all__ = ["app"]
+
